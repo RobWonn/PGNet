@@ -225,11 +225,15 @@ If you find this repository or our paper helpful for your research,
 please consider citing us:
 
 ```bibtex
-@article{luo2025rethinking,
-  title={Rethinking Multimodal Point Cloud Completion: A Completion-by-Correction Perspective},
-  author={Luo, Wang and Wu, Di and Na, Hengyuan and Zhu, Yinlin and Hu, Miao and Quan, Guocong},
-  journal={arXiv preprint arXiv:2511.12170},
-  year={2025}
+@inproceedings{luo2026rethinking,
+  author    = {Wang Luo and Di Wu and Hengyuan Na and Yinlin Zhu and Miao Hu and Guocong Quan},
+  title     = {Rethinking Multimodal Point Cloud Completion: A Completion-by-Correction Perspective},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume    = {40},
+  number    = {9},
+  pages     = {7680--7688},
+  year      = {2026},
+  doi       = {10.1609/aaai.v40i9.37710}
 }
 ```
 
