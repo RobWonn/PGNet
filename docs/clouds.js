@@ -207,8 +207,10 @@
     const show3D = button.dataset.mode === 'clouds';
     figure.hidden = one('#cloud-caption').hidden = !show3D;
     one('#gallery').hidden = one('#example-caption').hidden = show3D;
-    if (show3D) resize();
-    else setPlaying(false);
+    if (show3D) {
+      previous = 0;
+      resize();
+    }
   });
   buttons('[data-sample]', choose);
   buttons('[data-stage]', button => {
@@ -263,6 +265,7 @@
   section.classList.add('enhanced');
   one('#gallery').hidden = true;
   one('.view-switch').hidden = false;
+  setPlaying(true);
   grid.tabIndex = 0;
   grid.setAttribute('aria-label', 'Drag a point cloud or use the arrow keys to rotate all views. Home resets the camera.');
   if (window.ResizeObserver) new ResizeObserver(resize).observe(grid);
