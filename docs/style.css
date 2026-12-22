@@ -72,7 +72,7 @@ nav a[aria-current], nav a:hover, footer a:hover { color: var(--accent); }
 nav a[aria-current]::after { content: ""; position: absolute; bottom: -1px; height: 2px; width: 100%; background: currentColor; }
 .menu { display: none; }
 
-/* The flanking point clouds are the PGNet column of Figure 3. */
+/* Rendered from the fine predictions for 02691156 / 688930b9… / 08 and 02958343 / d9deccd1… / 04. */
 .hero {
   position: relative;
   isolation: isolate;
@@ -81,9 +81,9 @@ nav a[aria-current]::after { content: ""; position: absolute; bottom: -1px; heig
   margin-inline: auto;
   padding-block: clamp(29px, 4.4vh, 52px) clamp(32px, 4.7vh, 54px);
 }
-.art { position: absolute; top: 49%; transform: translateY(-50%); z-index: -1; pointer-events: none; }
-.art-lamp { width: 18.2%; left: 3%; }
-.art-chair { width: 17.5%; right: 4%; }
+.art { position: absolute; top: 46.5%; transform: translateY(-50%); z-index: -1; pointer-events: none; }
+.art-airplane { width: 19.7%; left: 2.5%; }
+.art-car { width: 18.3%; right: 3.2%; }
 h1 { font-size: clamp(62px, 5.6vw, 82px); font-weight: 800; letter-spacing: -.069em; line-height: 1; }
 .mobile-break { display: none; }
 h1 span { color: var(--accent); }
@@ -404,8 +404,8 @@ dialog::backdrop { background: rgb(15 32 42 / 46%); }
   .frame .fig-tools { min-height: 60px; margin-top: 16px; }
 }
 @media (max-width: 1130px) {
-  .art-lamp { left: .5%; width: 19%; }
-  .art-chair { right: 1.4%; width: 17%; }
+  .art-airplane { left: .5%; width: 19%; }
+  .art-car { right: 1.4%; width: 17%; }
   .bar-value { font-size: 12px; }
   .stages { gap: 24px; }
   .stages h3 { font-size: 18px; }
@@ -415,7 +415,7 @@ dialog::backdrop { background: rgb(15 32 42 / 46%); }
   :root { --padding: 28px; --bar: 56px; }
   .hero { padding-block: 30px 34px; }
   .art { top: 33%; width: 16%; }
-  .art-chair { right: 1.8%; }
+  .art-car { right: 1.8%; }
   .title { font-size: 22px; }
   .authors { font-size: 15px; gap: 14px; }
   .affiliation { font-size: 13px; }
@@ -470,8 +470,8 @@ dialog::backdrop { background: rgb(15 32 42 / 46%); }
   .hero { padding: 17px 12px 16px; max-width: 520px; }
   h1 { font-size: clamp(44px, 12.5vw, 58px); }
   .art { top: 44px; width: 17%; }
-  .art-lamp { left: 6%; }
-  .art-chair { right: 6%; }
+  .art-airplane { left: 6%; }
+  .art-car { right: 6%; }
   .title { font-size: clamp(16.5px, 4.46vw, 21px); line-height: 1.18; margin-top: 10px; letter-spacing: -.035em; }
   .title .mobile-break { display: inline; }
   .title span { white-space: nowrap; }

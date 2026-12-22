@@ -1,55 +1,81 @@
-<h1 align="center">PGNet: Rethinking Multimodal Point Cloud Completion:<br/>A Completion-by-Correction Perspective</h1>
-<p align="center">
-  <strong>AAAI 2026</strong> · <a href="https://doi.org/10.1609/aaai.v40i9.37710">DOI: 10.1609/aaai.v40i9.37710</a> · <a href="https://arxiv.org/abs/2511.12170">arXiv:2511.12170</a>
-</p>
-<p align="center">
-  <a href="https://robwonn.github.io/PGNet/">
-    <img src="https://img.shields.io/badge/Project_Page-007D70?logo=googlechrome&logoColor=white" alt="PGNet Project Page">
-  </a>
-  <!-- AAAI 2026 paper -->
-  <a href="https://doi.org/10.1609/aaai.v40i9.37710">
-    <img src="https://img.shields.io/badge/AAAI_2026-Paper-0052cc" alt="AAAI 2026 Paper">
-  </a>
-  <!-- arXiv paper -->
-  <a href="https://arxiv.org/abs/2511.12170">
-    <img src="https://img.shields.io/badge/arXiv-2511.12170-b31b1b?logo=arxiv&logoColor=white" alt="arXiv:2511.12170">
-  </a>
-  <!-- Hugging Face: dataset -->
-  <a href="https://huggingface.co/datasets/Wang131/ShapeNetViPC-Gen">
-    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset-blue" alt="Hugging Face Dataset: Wang131/ShapeNetViPC-Gen">
-  </a>
-  <!-- Hugging Face: checkpoints -->
-  <a href="https://huggingface.co/datasets/Wang131/PGNet_ckpt">
-    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Checkpoints-orange" alt="Hugging Face Checkpoints: Wang131/PGNet_ckpt">
-  </a>
-  <!-- License -->
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache-2.0">
-  </a>
+<h1>
+  <a href="https://robwonn.github.io/PGNet/"><picture>
+    <source media="(max-width: 700px)" srcset=".github/readme/heading-small.png">
+    <img width="100%" src=".github/readme/heading.png" alt="PGNet">
+  </picture></a>
+</h1>
+
+<p>
+  <strong>Rethinking Multimodal Point&nbsp;Cloud&nbsp;Completion:<br>
+  A Completion-by-Correction Perspective</strong><br>
+  Accepted at <strong>AAAI 2026</strong> · DOI: <a href="https://doi.org/10.1609/aaai.v40i9.37710">10.1609/aaai.v40i9.37710</a> · <a href="https://arxiv.org/abs/2511.12170">arXiv:2511.12170</a>
 </p>
 
-## Overview
+<p>
+  <a href="https://robwonn.github.io/PGNet/"><img src="docs/media/project.png" width="130" alt="Project page"></a>
+  <a href="https://doi.org/10.1609/aaai.v40i9.37710"><img src="docs/media/aaai.png" width="113" alt="AAAI 2026"></a>
+  <a href="https://arxiv.org/abs/2511.12170"><img src="docs/media/arxiv.png" width="88" alt="arXiv"></a>
+  <a href="https://huggingface.co/datasets/Wang131/ShapeNetViPC-Gen"><img src="docs/media/dataset.png" width="121" alt="HF Dataset"></a>
+  <a href="https://huggingface.co/datasets/Wang131/PGNet_ckpt"><img src="docs/media/weights.png" width="156" alt="HF Checkpoints"></a>
+</p>
 
-Official PyTorch implementation of **PGNet** from *"Rethinking Multimodal Point Cloud Completion: A Completion-by-Correction Perspective"* ([**Project Page**](https://robwonn.github.io/PGNet/), [**AAAI 2026**](https://doi.org/10.1609/aaai.v40i9.37710), [arXiv:2511.12170](https://arxiv.org/abs/2511.12170)) by Wang Luo, Di Wu, Hengyuan Na, Yinlin Zhu, Miao Hu, and Guocong Quan (Sun Yat-sen University). PGNet shifts multimodal 3D point cloud completion from Completion-by-Inpainting to **Completion-by-Correction**: instead of synthesizing missing geometry from fused features, it initializes from a topologically complete image-to-3D generative prior (e.g., Microsoft TRELLIS) and corrects it in feature space using partial point cloud observations via dual-feature encoding and hierarchical grounded refinement. Evaluated across 8 **ShapeNetViPC** categories (`airplane`, `cabinet`, `car`, `chair`, `couch`, `lamp`, `table`, `watercraft`), PGNet reduces average Chamfer Distance (L2) by **23.5%** and improves average F-Score by **7.1%** over previous state-of-the-art methods.
+**PGNet** (PriorGroundNet, AAAI 2026) uses **Completion-by-Correction** to refine a TRELLIS image-to-3D prior with features from a partial scan. Across 8 **ShapeNetViPC** categories, PGNet lowers average CD&nbsp;(**−23.5%**) and raises average F-Score&nbsp;(**+7.1%**) over EGIInet.
 
-The main components of this repo include:
+<p align="center">
+  <a href="https://robwonn.github.io/PGNet/#qualitative"><picture>
+    <source media="(max-width: 700px)" srcset=".github/readme/teaser-small.gif">
+    <img width="100%" src=".github/readme/teaser.gif" alt="RGB view of a stool alongside synchronized rotating point clouds. The scan misses parts of the legs and footrest. PGNet uses the unaligned TRELLIS prior to complete them in the scan’s coordinate frame.">
+  </picture></a><br>
+  <sub><a href="https://robwonn.github.io/PGNet/#qualitative">Explore all 7 examples in 3D →</a></sub>
+</p>
 
-- `generate_point_cloud.py` — Generate generative prior point cloud from rendered views using a pretrained image-to-3D model.
-- `train.py` / `train.sh` — Single-/multi-GPU training on ShapeNetViPC.
-- `inference.py` — Category-level evaluation on the test set (Chamfer-L2 / F-Score / EMD).
-- `utils/`, `metrics/`, `models/`, `extensions/` — Dataloaders, metrics, model components, and CUDA extensions.
+## Results
+
+PGNet leads all eight categories in L2 Chamfer Distance (CD, ×10⁻³) and F-Score at 0.001.
+
+| Method | Avg CD ↓ | Avg F-Score ↑ |
+| :--- | ---: | ---: |
+| ViPC | 3.308 | 0.591 |
+| CSDN | 2.570 | 0.695 |
+| XMFnet | 1.454 | 0.797 |
+| EGIInet | 1.211 | 0.836 |
+| **PGNet** | **0.926** | **0.895** |
+
+<details>
+<summary>CD drops from <strong>1.922 to 1.111</strong> on cabinets and <strong>1.552 to 1.139</strong> on sofas relative to EGIInet.</summary>
+
+| Method | Cabinet CD ↓ | Sofa CD ↓ |
+| :--- | ---: | ---: |
+| ViPC | 4.558 | 4.481 |
+| CSDN | 3.670 | 3.240 |
+| XMFnet | 1.938 | 1.748 |
+| EGIInet | 1.922 | 1.552 |
+| **PGNet** | **1.111** | **1.139** |
+
+</details>
+
+[All 11 methods × 8 categories →](https://robwonn.github.io/PGNet/#results)
+
+<details>
+<summary>How PGNet works</summary>
+
+This is the official PyTorch implementation of PGNet. Completion-by-Inpainting predicts missing geometry from fused features. PGNet starts with a complete shape prior and uses the observed points to correct it in feature space.
+
+1. **Corrective dual-feature encoding.** TRELLIS generates a mesh from one RGB image. PGNet encodes the sampled prior and the partial scan separately, then grounds the prior features in the scan.
+2. **Grounded seed generation.** The corrected features and local observations guide the placement of 512 seed points.
+3. **Hierarchical grounded refinement.** Two Grounded Refinement Blocks associate prior and scan features and upsample the seeds to 1,024 and then 2,048 points, preserving local detail and point uniformity.
+
+[Model components](models/) · [Data loaders and utilities](utils/) · [Metrics](metrics/) · [CUDA extensions](extensions/) · [Architecture diagram](https://robwonn.github.io/PGNet/#method)
+
+</details>
 
 ## Environment
 
-We test our code in a **Ubuntu 24.04 LTS + NVIDIA RTX 4090 GPU** environment.
+Tested on Ubuntu 24.04 LTS with an NVIDIA RTX 4090, Python 3.10, PyTorch 2.4.0 and CUDA 12.1 (`pytorch-cuda=12.1`).
 
-- Python 3.10
-- PyTorch 2.4.0 (with CUDA)
-- CUDA 12.1 (via `pytorch-cuda=12.1`)
+### Conda
 
-### Recommended: create from `environment.yml`
-
-We provide a Conda environment file:
+From the repository root, create the environment with [environment.yml](environment.yml).
 
 ```bash
 conda env create -f environment.yml
@@ -58,31 +84,30 @@ conda activate pgnet
 
 ### Build CUDA Extensions
 
-This project depends on several CUDA extensions.  
-Build and install them as follows (run each block from the repo root):
+Run these commands in the activated environment. Each build runs in a subshell so the next command starts at the repository root.
 
 ```bash
 # PointNet++ operators
-cd extensions/pointnet2_ops_lib
-pip install .
+(cd extensions/pointnet2_ops_lib && pip install .)
 
 # Vox2Seq operators
-cd extensions/vox2seq
-pip install .
+(cd extensions/vox2seq && pip install .)
 
 # Chamfer Distance
-cd metrics/chamfer_dist
-pip install .
+(cd metrics/chamfer_dist && pip install .)
 
 # EMD
-cd metrics/EMD
-pip install .
+(cd metrics/EMD && pip install .)
 ```
 
 ## Data Preparation
 
-We train and evaluate on the **ShapeNetViPC** dataset.  
-Assume the dataset root is:
+1. Download the partial scans, ground truth, RGB views, and train and test splits from [ShapeNetViPC](https://github.com/Hydrogenion/ViPC).
+2. Download the precomputed TRELLIS priors from [Wang131/ShapeNetViPC-Gen](https://huggingface.co/datasets/Wang131/ShapeNetViPC-Gen). For the supplied airplane configuration, place the category folders under `ShapeNetViPC-Gen/trellis/poisson_disk/num_points_2048/`.
+3. Set `dataset.data_path` in the [category YAML](configs/ShapeNet-ViPC/PGNet/) to your dataset root, for example `./data/ShapeNetViPC-Dataset`. Use the same root for training and evaluation.
+
+<details>
+<summary>Dataset directory structure</summary>
 
 ```text
 ./data/ShapeNetViPC-Dataset
@@ -94,21 +119,14 @@ Assume the dataset root is:
 └── test_list.txt                 # test  split file list
 ```
 
-**`ShapeNetViPC-Gen`** contains prior point clouds generated in **this work** by applying an image-to-3D model to the rendered views in `ShapeNetViPC-View`. We also provide our pre-generated prior point clouds using Trellis at our Hugging Face dataset [`Wang131/ShapeNetViPC-Gen`](https://huggingface.co/datasets/Wang131/ShapeNetViPC-Gen).
+The data loader uses `plane` for Airplane and `couch` for Sofa. The other six category keys are `cabinet`, `car`, `chair`, `lamp`, `table`, and `watercraft`.
 
-**`ShapeNetViPC-Partial`**, **`ShapeNetViPC-GT`**, **`ShapeNetViPC-View`**,  
-as well as **`train_list.txt`** and **`test_list.txt`** are directly taken from the
-official **ShapeNetViPC** dataset. Please refer to the official ShapeNetViPC repo ([Hydrogenion/ViPC](https://github.com/Hydrogenion/ViPC)) for obtaining the original data.
+</details>
 
-## Generate Prior Point Clouds (TRELLIS)
+<details>
+<summary>Generate Prior Point Clouds (TRELLIS)</summary>
 
-Prior point clouds generated with Microsoft TRELLIS are saved under the following directory structure:
-
-```text
-/path/to/ShapeNetViPC-Dataset/ShapeNetViPC-Gen/trellis/<sampling_method>/num_points_<N>/
-```
-
-You can generate them with `generate_point_cloud.py`:
+Skip this step if you downloaded the priors. To generate your own, run [generate_point_cloud.py](generate_point_cloud.py) with your dataset root and GPU IDs.
 
 ```bash
 python generate_point_cloud.py \
@@ -124,26 +142,42 @@ python generate_point_cloud.py \
   --sampling_method poisson_disk
 ```
 
-The script will:
+The script loads `microsoft/TRELLIS-image-large` from Hugging Face, generates meshes from `ShapeNetViPC-View`, and samples each mesh into a point cloud. It saves the `.pt` files under
 
-- automatically load the `microsoft/TRELLIS-image-large` model (from Hugging Face);
-- iterate over rendered images in `ShapeNetViPC-View` to generate meshes;
-- sample meshes into point clouds and save them as `.pt` files,
-  optionally writing visualizations under `.output`.
+```text
+/path/to/ShapeNetViPC-Dataset/ShapeNetViPC-Gen/trellis/<sampling_method>/num_points_<N>/
+```
 
-Once generation is done, `utils/dataloader.PCDataLoader` will automatically
-look for generated point clouds under:
+Add `--visualize` to write visualizations under `.output`. Match the sampling method and point count to your YAML. [PCDataLoader](utils/dataloader.py) looks for the priors relative to the dataset root at
 
 ```text
 ShapeNetViPC-Gen/trellis/<sampling_method>/num_points_<gen_points>/
 ```
 
+</details>
+
+## Pretrained Checkpoints
+
+Download the checkpoint for your category from [Wang131/PGNet_ckpt](https://huggingface.co/datasets/Wang131/PGNet_ckpt). To evaluate it directly, use the matching configuration in the next step.
+
+## Evaluation / Inference
+
+Replace the checkpoint path with the downloaded or trained airplane weights.
+
+```bash
+python inference.py \
+  -C configs/ShapeNet-ViPC/PGNet/airplane.yaml \
+  -M /path/to/checkpoints/best_step_xxxx_xxx.pth \
+  --device cuda:0
+```
+
+[inference.py](inference.py) evaluates the selected category in `test_list.txt` using the fine output. It computes per-sample L2 Chamfer Distance, F-Score at 0.001, and Earth Mover’s Distance (EMD), then prints their averages.
+
 ## Training
 
-The main training entry is `train.py`, and we recommend using `train.sh`
-for single- or multi-GPU training on a single node.
+[train.sh](train.sh) sets `CUDA_VISIBLE_DEVICES` and launches [train.py](train.py) on a single node. These examples use the [airplane configuration](configs/ShapeNet-ViPC/PGNet/airplane.yaml).
 
-### Single-GPU Training Example
+### Single-GPU training
 
 ```bash
 bash train.sh \
@@ -152,7 +186,7 @@ bash train.sh \
   --gpu_ids 0
 ```
 
-### Multi-GPU Training Example (single node)
+### Multi-GPU training
 
 ```bash
 bash train.sh \
@@ -161,26 +195,25 @@ bash train.sh \
   --gpu_ids 0,1,2,3
 ```
 
-`train.sh` will set `CUDA_VISIBLE_DEVICES` for you, and for multi-GPU
-it will call:
+For multiple GPUs, the launcher uses `torchrun --standalone --nnodes=1 --nproc_per_node=<GPU_NUM> train.py` with the selected configuration.
 
-- `torchrun --standalone --nnodes=1 --nproc_per_node=<GPU_NUM> train.py`
+<details>
+<summary>GPU memory tips and training settings</summary>
 
-Important training-related configs are all in the YAML file, e.g.:
+If you run out of GPU memory, increase `training.gradient_accumulation_steps` first. Keep `training.global_batch_size` fixed to preserve the effective batch size. Changing it can affect optimization and training results.
 
-- `training.global_batch_size`: logical global batch size;
-- `training.gradient_accumulation_steps`: gradient accumulation steps;
-- `training.max_steps` / `training.eval_steps`: max training steps & eval interval;
-- `output.base_path`: root directory for all experiment outputs (default `output`).
+[train.py](train.py) computes the physical batch size per GPU as `global_batch_size // (gradient_accumulation_steps * WORLD_SIZE)`. The global batch size must divide evenly, so `global_batch_size % (gradient_accumulation_steps * WORLD_SIZE) == 0`. Here `WORLD_SIZE` is the number of participating processes, equal to `--gpu_num` in these single-node examples.
 
-#### GPU Memory tips
+- `training.global_batch_size` sets the logical batch size across all GPUs.
+- `training.gradient_accumulation_steps` sets the number of microbatches per optimizer step.
+- `training.max_steps` sets the total number of training steps.
+- `training.eval_steps` sets the evaluation interval.
+- `output.base_path` sets the experiment root and defaults to `output`.
 
-- If you run into OOM (out of memory), increase `training.gradient_accumulation_steps` first.
-- Keep `training.global_batch_size` unchanged to preserve the same optimization dynamics; changing it alters the effective batch size and can lead to different training results.
-- The per-GPU physical batch size is computed as `global_batch_size // (gradient_accumulation_steps * WORLD_SIZE)` (see `train.py`). Here, `WORLD_SIZE` is the total number of participating GPUs/processes; in our single-node `train.sh` examples, `WORLD_SIZE == --gpu_num`.
-- Ensure `global_batch_size % (gradient_accumulation_steps * WORLD_SIZE) == 0`.
+</details>
 
-After training, the default output structure looks like:
+<details>
+<summary>Training outputs and checkpoints</summary>
 
 ```text
 output/
@@ -190,49 +223,12 @@ output/
     └── logs/          # TensorBoard logs
 ```
 
-## Pretrained Checkpoints
-
-We provide pretrained PGNet checkpoints on Hugging Face:
-
-PGNet checkpoints dataset: [`Wang131/PGNet_ckpt`](https://huggingface.co/datasets/Wang131/PGNet_ckpt)
-
-## Evaluation / Inference
-
-`inference.py` is used for category-level evaluation on the full test set,
-and reports three metrics:
-
-- L2 Chamfer Distance (using the fine output);
-- F-Score (threshold = 0.001);
-- Earth Mover’s Distance (EMD).
-
-Example usage:
-
-```bash
-python inference.py \
-  -C configs/ShapeNet-ViPC/PGNet/airplane.yaml \
-  -M /path/to/checkpoints/best_step_xxxx_xxx.pth \
-  --device cuda:0
-```
-
-The script will iterate over all samples listed in `test_list.txt`,
-compute per-sample metrics, and print the averaged results.
-
-## Results (ShapeNetViPC)
-
-- **Average CD**: **−23.5%** vs previous SOTA
-- **Average F-Score**: **+7.1%** improvement
-- Produces more **uniform** point distributions and **structurally consistent** completions across categories
-
-## Why Completion-by-Correction?
-
-- **Start complete, then correct**: Initialize from a **topologically complete** prior $P_g$ (image-to-3D) and align it with real observations.
-- **Grounding instead of hallucination**: Replace ill-posed inpainting with **feature-space grounding + guided refinement**.
-- **Hierarchical refinement**: GRBs associate observation/prior features and use **structure-aware upsampling** for local fidelity. 
+</details>
 
 ## Citation
 
-If you find this repository or our paper helpful for your research,
-please consider citing us:
+Wang Luo, Di Wu (corresponding author), Hengyuan Na, Yinlin Zhu, Miao Hu, and Guocong Quan<br>
+Sun Yat-sen University · Guangzhou Yunshan Research Institute of Artificial Intelligence Security
 
 ```bibtex
 @inproceedings{luo2026rethinking,
@@ -249,24 +245,17 @@ please consider citing us:
 
 ## License
 
-This project is licensed under the Apache License, Version 2.0.
-
-- Copyright (c) 2025
-  SYSU/Wang Luo
-- See `LICENSE` for the full license text and `NOTICE` for attributions.
+Copyright © 2025 SYSU/Wang Luo. The code is released under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attributions.
 
 ## Acknowledgements
 
-This project primarily uses code from the following repositories:
+PGNet builds on the following projects.
 
-- ViPC (View-Guided Point Cloud Completion): https://github.com/Hydrogenion/ViPC
-- PoinTr (Diverse Point Cloud Completion with Geometry-Aware Transformers): https://github.com/yuxumin/PoinTr
-- Microsoft TRELLIS (microsoft/TRELLIS-image-large): https://github.com/microsoft/TRELLIS
-- FSC (FSC: Few-point Shape Completion): https://github.com/xianzuwu/FSC
-- SnowflakeNet (Snowflake Point Deconvolution for Point Cloud Completion and Generation with Skip-Transformer): https://github.com/AllenXiangX/SnowflakeNet
+- [ViPC](https://github.com/Hydrogenion/ViPC) · View-Guided Point Cloud Completion
+- [PoinTr](https://github.com/yuxumin/PoinTr) · Diverse Point Cloud Completion with Geometry-Aware Transformers
+- [Microsoft TRELLIS](https://github.com/microsoft/TRELLIS) · `microsoft/TRELLIS-image-large`
+- [FSC](https://github.com/xianzuwu/FSC) · Few-point Shape Completion
+- [SnowflakeNet](https://github.com/AllenXiangX/SnowflakeNet) · Snowflake Point Deconvolution for Point Cloud Completion and Generation with Skip-Transformer
+- PointNet++ and related CUDA extensions
 
-We also acknowledge:
-
-- PointNet++ and related CUDA extensions;
-
-If you encounter issues or find bugs, feel free to open an Issue or submit a Pull Request.
+For bugs and questions, [open an issue](https://github.com/RobWonn/PGNet/issues). Pull requests are welcome.
