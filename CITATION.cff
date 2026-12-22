@@ -4,7 +4,7 @@ type: software
 title: "PGNet: Rethinking Multimodal Point Cloud Completion — A Completion-by-Correction Perspective"
 abstract: "Official PyTorch implementation of PGNet (AAAI 2026), a Completion-by-Correction framework for multimodal 3D point cloud completion that grounds a complete image-to-3D generative prior with partial point cloud observations on ShapeNetViPC."
 repository-code: "https://github.com/RobWonn/PGNet"
-url: "https://arxiv.org/abs/2511.12170"
+url: "https://robwonn.github.io/PGNet/"
 license: Apache-2.0
 keywords:
   - point cloud completion

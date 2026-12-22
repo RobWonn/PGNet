@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <title>PGNet · Rethinking Multimodal Point Cloud Completion: A Completion-by-Correction Perspective | AAAI 2026</title>
+  <link rel="canonical" href="https://robwonn.github.io/PGNet/">
+  <link rel="alternate" type="text/markdown" href="https://robwonn.github.io/PGNet/llms.txt">
+  <link rel="icon" type="image/svg+xml" href="media/mark.svg">
+  <link rel="preload" href="media/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="PGNet (PriorGroundNet) completes a partial point cloud by correcting a 3D shape generated from a single RGB image. Explore the method and ShapeNet-ViPC results from AAAI 2026.">
+  <meta name="author" content="Wang Luo, Di Wu, Hengyuan Na, Yinlin Zhu, Miao Hu, Guocong Quan">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="citation_title" content="Rethinking Multimodal Point Cloud Completion: A Completion-by-Correction Perspective">
+  <meta name="citation_author" content="Wang Luo">
+  <meta name="citation_author_institution" content="Sun Yat-sen University / Guangzhou Yunshan Research Institute of Artificial Intelligence Security">
+  <meta name="citation_author" content="Di Wu">
+  <meta name="citation_author_institution" content="Sun Yat-sen University / Guangzhou Yunshan Research Institute of Artificial Intelligence Security">
+  <meta name="citation_author" content="Hengyuan Na">
+  <meta name="citation_author_institution" content="Sun Yat-sen University / Guangzhou Yunshan Research Institute of Artificial Intelligence Security">
+  <meta name="citation_author" content="Yinlin Zhu">
+  <meta name="citation_author_institution" content="Sun Yat-sen University / Guangzhou Yunshan Research Institute of Artificial Intelligence Security">
+  <meta name="citation_author" content="Miao Hu">
+  <meta name="citation_author_institution" content="Sun Yat-sen University / Guangzhou Yunshan Research Institute of Artificial Intelligence Security">
+  <meta name="citation_author" content="Guocong Quan">
+  <meta name="citation_author_institution" content="Sun Yat-sen University / Guangzhou Yunshan Research Institute of Artificial Intelligence Security">
+  <meta name="citation_publication_date" content="2026/03/14">
+  <meta name="citation_date" content="2026/03/14">
+  <meta name="citation_conference_title" content="Proceedings of the AAAI Conference on Artificial Intelligence">
+  <meta name="citation_conference_abbrev" content="AAAI 2026">
+  <meta name="citation_volume" content="40">
+  <meta name="citation_issue" content="9">
+  <meta name="citation_firstpage" content="7680">
+  <meta name="citation_lastpage" content="7688">
+  <meta name="citation_doi" content="10.1609/aaai.v40i9.37710">
+  <meta name="citation_arxiv_id" content="2511.12170">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2511.12170">
+  <meta name="citation_abstract_html_url" content="https://arxiv.org/abs/2511.12170">
+  <meta name="citation_language" content="en">
+  <meta property="og:title" content="PGNet · Completion-by-Correction | AAAI 2026">
+  <meta property="og:description" content="PGNet (PriorGroundNet) completes a partial point cloud by correcting a 3D shape generated from a single RGB image. Explore the method and ShapeNet-ViPC results from AAAI 2026.">
+  <meta property="og:image" content="https://robwonn.github.io/PGNet/media/social.png">
+  <meta property="og:image:alt" content="PGNet, Rethinking Multimodal Point Cloud Completion, AAAI 2026. A partial airplane and its completion.">
+  <meta name="twitter:title" content="PGNet · Completion-by-Correction | AAAI 2026">
+  <meta name="twitter:description" content="PGNet (PriorGroundNet) completes a partial point cloud by correcting a 3D shape generated from a single RGB image. Explore the method and ShapeNet-ViPC results from AAAI 2026.">
+  <meta name="twitter:image" content="https://robwonn.github.io/PGNet/media/social.png">
+  <meta name="twitter:image:alt" content="PGNet, Rethinking Multimodal Point Cloud Completion, AAAI 2026. A partial airplane and its completion.">
+  <meta property="og:url" content="https://robwonn.github.io/PGNet/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PGNet">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ScholarlyArticle",
+        "@id": "https://robwonn.github.io/PGNet/#paper",
+        "name": "Rethinking Multimodal Point Cloud Completion: A Completion-by-Correction Perspective",
+        "headline": "Rethinking Multimodal Point Cloud Completion: A Completion-by-Correction Perspective",
+        "alternateName": "PGNet (PriorGroundNet)",
+        "description": "PGNet (PriorGroundNet) completes a partial point cloud by correcting a 3D shape generated from a single RGB image. Explore the method and ShapeNet-ViPC results from AAAI 2026.",
+        "url": "https://doi.org/10.1609/aaai.v40i9.37710",
+        "sameAs": [
+          "https://arxiv.org/abs/2511.12170"
+        ],
+        "mainEntityOfPage": "https://robwonn.github.io/PGNet/",
+        "inLanguage": "en",
+        "author": [
+          {
+            "@id": "https://robwonn.github.io/PGNet/#wang-luo"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#di-wu"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#hengyuan-na"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#yinlin-zhu"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#miao-hu"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#guocong-quan"
+          }
+        ],
+        "datePublished": "2026-03-14",
+        "dateCreated": "2025-11-15",
+        "identifier": [
+          {
+            "@type": "PropertyValue",
+            "propertyID": "DOI",
+            "value": "10.1609/aaai.v40i9.37710",
+            "url": "https://doi.org/10.1609/aaai.v40i9.37710"
+          },
+          {
+            "@type": "PropertyValue",
+            "propertyID": "arXiv",
+            "value": "2511.12170",
+            "url": "https://arxiv.org/abs/2511.12170"
+          }
+        ],
+        "isPartOf": {
+          "@type": "PublicationIssue",
+          "issueNumber": "9",
+          "isPartOf": {
+            "@type": "PublicationVolume",
+            "volumeNumber": "40",
+            "isPartOf": {
+              "@type": "Periodical",
+              "name": "Proceedings of the AAAI Conference on Artificial Intelligence",
+              "alternateName": "AAAI"
+            }
+          }
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Association for the Advancement of Artificial Intelligence"
+        },
+        "pageStart": "7680",
+        "pageEnd": "7688",
+        "pagination": "7680–7688",
+        "image": "https://robwonn.github.io/PGNet/media/social.png",
+        "encoding": {
+          "@type": "MediaObject",
+          "encodingFormat": "application/pdf",
+          "contentUrl": "https://arxiv.org/pdf/2511.12170"
+        },
+        "about": [
+          "Multimodal point cloud completion",
+          "Completion-by-Correction",
+          "ShapeNet-ViPC",
+          "Image-to-3D"
+        ],
+        "subjectOf": [
+          {
+            "@id": "https://robwonn.github.io/PGNet/#software"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#dataset"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#checkpoints"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://robwonn.github.io/PGNet/#software",
+        "name": "PGNet",
+        "alternateName": "PriorGroundNet",
+        "codeRepository": "https://github.com/RobWonn/PGNet",
+        "url": "https://github.com/RobWonn/PGNet",
+        "programmingLanguage": "Python",
+        "runtimePlatform": "PyTorch",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "author": [
+          {
+            "@id": "https://robwonn.github.io/PGNet/#wang-luo"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#di-wu"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#hengyuan-na"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#yinlin-zhu"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#miao-hu"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#guocong-quan"
+          }
+        ],
+        "citation": {
+          "@id": "https://robwonn.github.io/PGNet/#paper"
+        },
+        "description": "Official implementation of PGNet for multimodal point cloud completion.",
+        "subjectOf": [
+          {
+            "@id": "https://robwonn.github.io/PGNet/#dataset"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#checkpoints"
+          }
+        ]
+      },
+      {
+        "@type": "Dataset",
+        "@id": "https://robwonn.github.io/PGNet/#dataset",
+        "name": "ShapeNetViPC-Gen",
+        "url": "https://huggingface.co/datasets/Wang131/ShapeNetViPC-Gen",
+        "description": "Point cloud priors generated from ShapeNet-ViPC RGB views using TRELLIS.",
+        "citation": {
+          "@id": "https://robwonn.github.io/PGNet/#paper"
+        },
+        "creator": [
+          {
+            "@id": "https://robwonn.github.io/PGNet/#wang-luo"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#di-wu"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#hengyuan-na"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#yinlin-zhu"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#miao-hu"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#guocong-quan"
+          }
+        ],
+        "isPartOf": {
+          "@type": "DataCatalog",
+          "name": "Hugging Face Datasets",
+          "url": "https://huggingface.co/datasets"
+        }
+      },
+      {
+        "@type": "Dataset",
+        "@id": "https://robwonn.github.io/PGNet/#checkpoints",
+        "name": "PGNet_ckpt",
+        "url": "https://huggingface.co/datasets/Wang131/PGNet_ckpt",
+        "description": "Pretrained PGNet checkpoints for category-level evaluation on ShapeNet-ViPC.",
+        "citation": {
+          "@id": "https://robwonn.github.io/PGNet/#paper"
+        },
+        "creator": [
+          {
+            "@id": "https://robwonn.github.io/PGNet/#wang-luo"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#di-wu"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#hengyuan-na"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#yinlin-zhu"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#miao-hu"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#guocong-quan"
+          }
+        ],
+        "isPartOf": {
+          "@type": "DataCatalog",
+          "name": "Hugging Face Datasets",
+          "url": "https://huggingface.co/datasets"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://robwonn.github.io/PGNet/#wang-luo",
+        "name": "Wang Luo",
+        "givenName": "Wang",
+        "familyName": "Luo",
+        "affiliation": [
+          {
+            "@id": "https://robwonn.github.io/PGNet/#sysu"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#yunshan"
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://robwonn.github.io/PGNet/#di-wu",
+        "name": "Di Wu",
+        "givenName": "Di",
+        "familyName": "Wu",
+        "affiliation": [
+          {
+            "@id": "https://robwonn.github.io/PGNet/#sysu"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#yunshan"
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://robwonn.github.io/PGNet/#hengyuan-na",
+        "name": "Hengyuan Na",
+        "givenName": "Hengyuan",
+        "familyName": "Na",
+        "affiliation": [
+          {
+            "@id": "https://robwonn.github.io/PGNet/#sysu"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#yunshan"
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://robwonn.github.io/PGNet/#yinlin-zhu",
+        "name": "Yinlin Zhu",
+        "givenName": "Yinlin",
+        "familyName": "Zhu",
+        "affiliation": [
+          {
+            "@id": "https://robwonn.github.io/PGNet/#sysu"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#yunshan"
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://robwonn.github.io/PGNet/#miao-hu",
+        "name": "Miao Hu",
+        "givenName": "Miao",
+        "familyName": "Hu",
+        "affiliation": [
+          {
+            "@id": "https://robwonn.github.io/PGNet/#sysu"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#yunshan"
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://robwonn.github.io/PGNet/#guocong-quan",
+        "name": "Guocong Quan",
+        "givenName": "Guocong",
+        "familyName": "Quan",
+        "affiliation": [
+          {
+            "@id": "https://robwonn.github.io/PGNet/#sysu"
+          },
+          {
+            "@id": "https://robwonn.github.io/PGNet/#yunshan"
+          }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://robwonn.github.io/PGNet/#sysu",
+        "name": "Sun Yat-sen University",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Guangzhou",
+          "addressCountry": "CN"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://robwonn.github.io/PGNet/#yunshan",
+        "name": "Guangzhou Yunshan Research Institute of Artificial Intelligence Security",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Guangzhou",
+          "addressCountry": "CN"
+        }
+      }
+    ]
+  }
+  </script>
+  <script defer src="app.js"></script>
+  <script defer src="clouds.js"></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-paper" viewBox="0 0 24 24"><path d="M20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8l6 6Zm-6-6v6h6M8 12h8m-8 4h6"/></symbol>
+    <symbol id="i-arxiv" viewBox="0 0 24 24"><path d="m4 2 15 18c.9 1.4-.5 2.8-1.7 1.5L3 5M5 21 20 3" stroke="#ad2b32" stroke-width="2.3"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .45a11.8 11.8 0 0 0-3.73 23c.59.1.81-.25.81-.57l-.01-2.2c-3.28.71-3.97-1.4-3.97-1.4-.54-1.36-1.31-1.73-1.31-1.73-1.07-.73.08-.71.08-.71 1.18.08 1.8 1.21 1.8 1.21 1.05 1.81 2.76 1.29 3.44.99.1-.76.41-1.28.75-1.58-2.62-.29-5.38-1.31-5.38-5.83 0-1.29.46-2.34 1.21-3.17-.12-.3-.52-1.5.12-3.13 0 0 .99-.31 3.25 1.21a11.4 11.4 0 0 1 5.9 0c2.26-1.52 3.25-1.21 3.25-1.21.64 1.63.24 2.83.12 3.13.76.83 1.21 1.88 1.21 3.17 0 4.53-2.77 5.53-5.41 5.82.43.37.81 1.09.81 2.2l-.01 3.23c0 .32.21.68.81.57A11.8 11.8 0 0 0 12 .45Z"/></symbol>
+    <symbol id="i-hf" viewBox="0 0 24 24">
+      <circle cx="12" cy="11" r="9.5" fill="#ffce42" stroke="#f6a62d" stroke-width="1"/>
+      <g fill="#37274e" stroke="none"><circle cx="8.5" cy="9.5" r="1.2"/><circle cx="15.5" cy="9.5" r="1.2"/><path d="M8 12q4 1.7 8 0c-.8 5.3-7.2 5.3-8 0Z"/></g>
+      <path fill="#ffda5a" stroke="#f1a52a" stroke-width="1.1" d="M5 22q-4-2-4-6 0-2 1.6-.7l1 1.2-.6-2.3q.1-1.7 1.4-.5l1.5 2.1q.3-2 1.4-.7l3.4 4q1.2 2.7-2.6 3.2Zm14 0q4-2 4-6 0-2-1.6-.7l-1 1.2.6-2.3q-.1-1.7-1.4-.5l-1.5 2.1q-.3-2-1.4-.7l-3.4 4q-1.2 2.7 2.6 3.2Z"/>
+    </symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6m-3-3v6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10q1 0 1 1v1"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.6"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+    <symbol id="i-orbit" viewBox="0 0 24 24"><path d="M7 5a8 8 0 1 0 10 0M8 9l4-3-4-3"/><path d="M12 6C6 6 1.5 8.7 1.5 12S6 18 12 18s10.5-2.7 10.5-6c0-1-.4-2-1.3-2.8"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5v14M17 5v14" stroke-width="4"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 10a8.7 8.7 0 1 1 .4 6M3.5 4v6h6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  </svg>
+
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <a href="#top" class="brand"><img src="media/mark.svg" width="29" height="30" alt="PGNet point cloud logo">PGNet</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <nav id="navigation" aria-label="Page sections">
+        <a href="#paradigm">Paradigm</a>
+        <a href="#qualitative">Qualitative</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <img class="art art-lamp" src="media/examples/lamp-pgnet.webp" width="320" height="280" alt="Desk lamp reconstructed by PGNet in Figure 3">
+      <img class="art art-chair" src="media/examples/chair-pgnet.webp" width="320" height="280" alt="Cantilever chair reconstructed by PGNet in Figure 3">
+      <h1 id="name">PG<span>Net</span></h1>
+      <p class="title">Rethinking Multimodal <br class="mobile-break">Point Cloud Completion:<br> <span>A Completion-by-Correction Perspective</span></p>
+      <ul class="authors" aria-label="Paper authors">
+        <li>Wang Luo</li>
+        <li>Di Wu<sup title="Corresponding author">*<span class="sr">Corresponding author</span></sup></li>
+        <li>Hengyuan Na</li>
+        <li>Yinlin Zhu</li>
+        <li>Miao Hu</li>
+        <li>Guocong Quan</li>
+      </ul>
+      <p class="affiliation"><span>Sun Yat-sen University</span><span>Guangzhou Yunshan Research Institute of Artificial Intelligence Security</span></p>
+      <div class="actions" role="group" aria-label="Publication and resources">
+        <a href="https://doi.org/10.1609/aaai.v40i9.37710"><svg aria-hidden="true"><use href="#i-paper"/></svg>AAAI 2026</a>
+        <a href="https://arxiv.org/abs/2511.12170"><svg aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</a>
+        <a href="https://github.com/RobWonn/PGNet"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+        <a href="https://huggingface.co/datasets/Wang131/ShapeNetViPC-Gen"><svg aria-hidden="true"><use href="#i-hf"/></svg>HF Dataset</a>
+        <a href="https://huggingface.co/datasets/Wang131/PGNet_ckpt"><svg aria-hidden="true"><use href="#i-hf"/></svg>HF Checkpoints</a>
+      </div>
+    </section>
+
+    <section class="wrap paradigm" id="paradigm" aria-labelledby="paradigm-title">
+      <h2 id="paradigm-title" class="sr">Paradigm shift</h2>
+      <figure class="frame">
+        <div class="planes">
+          <div class="plane inpaint">
+            <h3>Completion-by-Inpainting</h3>
+            <p>Predict missing geometry from fused features.</p>
+            <a class="diagram" href="media/paradigm.webp" data-zoom data-title="Figure 1 · Completion paradigms" aria-label="View Figure 1, both paradigms">
+              <img src="media/paradigm/inpaint.webp" class="aircraft" width="367" height="287" alt="Inpainting result for the airplane. Yellow points fill missing geometry.">
+              <svg class="guides" viewBox="0 0 462 192" aria-hidden="true">
+                <g class="wing" transform="translate(107 15)">
+                  <rect width="62" height="49" rx="7"/>
+                  <path d="M62 24.5H195"/>
+                </g>
+                <g class="tail" transform="translate(21 101)">
+                  <rect width="62" height="47" rx="7"/>
+                  <path d="M62 23.5H281"/>
+                </g>
+              </svg>
+              <span class="inset">
+                <img class="wing" width="391" height="313" src="media/paradigm/inpaint-wing.webp" alt="Inpainting detail at the wing root">
+                <img class="tail" width="391" height="288" src="media/paradigm/inpaint-tail.webp" alt="Inpainting detail at the tail">
+              </span>
+            </a>
+          </div>
+          <div class="plane correct">
+            <h3>Completion-by-Correction</h3>
+            <p>Correct a complete prior using the partial scan.</p>
+            <a class="diagram" href="media/paradigm.webp" data-zoom data-title="Figure 1 · Completion paradigms" aria-label="View Figure 1, both paradigms">
+              <img src="media/paradigm/correct.webp" class="aircraft" width="362" height="281" alt="Correction result for the airplane. Green points follow the corrected shape.">
+              <svg class="guides" viewBox="0 0 462 192" aria-hidden="true">
+                <g class="wing" transform="translate(109 14)">
+                  <rect width="62" height="49" rx="7"/>
+                  <path d="M62 24.5H193"/>
+                </g>
+                <g class="tail" transform="translate(20 99)">
+                  <rect width="62" height="47" rx="7"/>
+                  <path d="M62 23.5H282"/>
+                </g>
+              </svg>
+              <span class="inset">
+                <img class="wing" width="392" height="306" src="media/paradigm/correct-wing.webp" alt="Correction detail at the wing root">
+                <img class="tail" width="389" height="274" src="media/paradigm/correct-tail.webp" alt="Correction detail at the tail">
+              </span>
+            </a>
+          </div>
+        </div>
+        <figcaption class="fig-tools">
+          <div class="detail-control">
+            <span class="label"><svg aria-hidden="true"><use href="#i-focus"/></svg>Compare detail</span>
+            <div class="switch" role="group" aria-label="Airplane detail">
+              <button data-part="wing" aria-pressed="true">Wing</button>
+              <button data-part="tail" aria-pressed="false">Tail</button>
+            </div>
+          </div>
+          <a class="figure-link" data-zoom href="media/paradigm.webp" data-title="Figure 1 · Completion paradigms" data-alt="Inpainting fuses image and scan features to fill gaps. PGNet corrects an image-derived shape prior with a partial point cloud. Both show enlarged views of the wing and tail."><svg aria-hidden="true"><use href="#i-expand"/></svg>Figure 1</a>
+        </figcaption>
+      </figure>
+      <p class="definition"><strong>PGNet</strong> (PriorGroundNet) starts with a complete 3D shape generated from a single RGB image. It uses the partial point cloud to correct that shape in feature space.</p>
+    </section>
+
+    <section class="wrap block" id="qualitative" aria-labelledby="qual-title">
+      <div class="section-head">
+        <div>
+          <h2 id="qual-title">Qualitative comparisons</h2>
+          <p>ShapeNet-ViPC<span class="sep">·</span><span id="cloud-caption">7 categories</span><span id="example-caption" hidden>Four examples from Figure 3</span></p>
+        </div>
+        <div class="switch view-switch" role="group" aria-label="Qualitative comparison mode" hidden>
+          <button data-mode="clouds" aria-controls="clouds" aria-pressed="true"><svg aria-hidden="true"><use href="#i-cube"/></svg>Interactive 3D</button>
+          <button data-mode="gallery" aria-controls="gallery" aria-pressed="false"><svg aria-hidden="true"><use href="#i-compare"/></svg>Baselines <span>· Figure 3</span></button>
+        </div>
+      </div>
+      <figure id="clouds" aria-label="Interactive 3D Completion-by-Correction">
+        <div class="cloud-toolbar">
+          <div class="sample-list" role="group" aria-label="3D sample category">
+            <button data-sample="02691156_688930b9d0e06ead9a6e43b878d5b335_08" data-frame="scale(1.5540) translate(-4.380%, -0.730%)" aria-pressed="false">Airplane</button>
+            <button data-sample="03001627_3289bcc9bf8f5dab48d8ff57878739ca_08" data-frame="scale(1.0846) translate(0.000%, -1.095%)" aria-pressed="true">Chair</button>
+            <button data-sample="02958343_93a813f96365c108f217b9504689397_22" data-frame="scale(1.2395) translate(5.109%, -10.584%)" aria-pressed="false">Car</button>
+            <button data-sample="04256520_1e70ddc0e4cef3a832a785b4a7e37e67_04" data-frame="scale(1.0109) translate(0.730%, 2.555%)" aria-pressed="false">Sofa</button>
+            <button data-sample="04379243_fd7380eb29fafff3742728b30848ed03_02" data-frame="scale(1.2545) translate(0.000%, 0.730%)" aria-pressed="false">Table</button>
+            <button data-sample="03636649_6770adca6c298f68fc3f90c1b551a0f7_10" data-frame="scale(1.1832) translate(-5.839%, 6.934%)" aria-pressed="false">Lamp</button>
+            <button data-sample="04530566_4b54d54c1e9cd6cbff5cc490d863ff3d_06" data-frame="scale(1.3883) translate(-2.555%, -4.380%)" aria-pressed="false">Watercraft</button>
+          </div>
+          <div class="rotation">
+            <span id="drag-hint"><svg aria-hidden="true"><use href="#i-orbit"/></svg>Drag to rotate</span>
+            <button id="play" aria-label="Play rotation"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Play</span></button>
+            <button id="reset-view"><svg aria-hidden="true"><use href="#i-reset"/></svg>Reset view</button>
+          </div>
+        </div>
+        <div class="cloud-grid" role="group" aria-label="Input image and four synchronized point clouds">
+          <div class="cloud-cell">
+            <div class="cloud-square">
+              <img id="sample-rgb" src="media/clouds/03001627_3289bcc9bf8f5dab48d8ff57878739ca_08.png" alt="Single RGB view of a high stool" width="137" height="137">
+            </div>
+            <span>Input RGB</span>
+          </div>
+          <div class="cloud-cell">
+            <div class="cloud-square">
+              <img src="media/clouds/preview.webp" class="preview" alt="Partial scan of a high stool with gaps in the legs and footrest" width="976" height="244">
+              <canvas width="320" height="320" role="img" aria-label="Partial scan of a high stool with gaps in the legs and footrest"></canvas>
+            </div>
+            <span>Partial Scan</span>
+          </div>
+          <div class="cloud-cell">
+            <div class="cloud-square">
+              <img src="media/clouds/preview.webp" class="preview" alt="TRELLIS prior of the stool tilted sideways" width="976" height="244">
+              <canvas width="320" height="320" role="img" aria-label="TRELLIS prior of the stool tilted sideways"></canvas>
+            </div>
+            <span>TRELLIS Prior</span>
+          </div>
+          <div class="cloud-cell">
+            <div class="cloud-square">
+              <img src="media/clouds/preview.webp" class="preview" alt="Fine PGNet reconstruction of the stool with a continuous footrest" width="976" height="244">
+              <canvas width="320" height="320" role="img" aria-label="Fine PGNet reconstruction of the stool with a continuous footrest"></canvas>
+            </div>
+            <span>PGNet Output</span>
+          </div>
+          <div class="cloud-cell">
+            <div class="cloud-square">
+              <img src="media/clouds/preview.webp" class="preview" alt="Ground truth point cloud of the high stool" width="976" height="244">
+              <canvas width="320" height="320" role="img" aria-label="Ground truth point cloud of the high stool"></canvas>
+            </div>
+            <span>Ground Truth</span>
+          </div>
+        </div>
+        <figcaption class="fig-tools">
+          <p>The TRELLIS prior has its own pose and scale. We center and resize it for display only.</p>
+          <div class="switch stages-switch" role="group" aria-label="PGNet output stage">
+            <button data-stage="coarse" aria-pressed="false">Coarse <span>· 512 pts</span></button>
+            <button data-stage="fine" aria-pressed="true">Fine <span>· 2,048 pts</span></button>
+          </div>
+        </figcaption>
+        <span id="cloud-status" class="sr" role="status"></span>
+        <div id="cloud-error" role="alert" hidden><span></span> <button id="retry">Try again</button></div>
+      </figure>
+      <figure id="gallery" aria-label="Baseline comparisons from Figure 3">
+        <div class="sample-list" role="group" aria-label="Figure 3 object">
+          <button data-object="sofa" aria-pressed="false">Sofa</button>
+          <button data-object="chair" aria-pressed="true">Chair</button>
+          <button data-object="car" aria-pressed="false">Car</button>
+          <button data-object="lamp" aria-pressed="false">Lamp</button>
+        </div>
+        <div class="examples">
+          <a data-result="partial" data-zoom href="media/examples/chair-partial.webp">
+            <span class="object-view"><img src="media/examples/chair-partial.webp" width="320" height="280" alt="Partial scan of a chair"></span>
+            <span>Partial</span>
+          </a>
+          <a data-result="xmfnet" data-zoom href="media/examples/chair-xmfnet.webp">
+            <span class="object-view"><img src="media/examples/chair-xmfnet.webp" width="320" height="280" alt="Chair completed by XMFnet"></span>
+            <span>XMFnet</span>
+          </a>
+          <a data-result="egiinet" data-zoom href="media/examples/chair-egiinet.webp">
+            <span class="object-view"><img src="media/examples/chair-egiinet.webp" width="320" height="280" alt="Chair completed by EGIInet"></span>
+            <span>EGIInet</span>
+          </a>
+          <a data-result="pgnet" data-zoom href="media/examples/chair-pgnet.webp">
+            <span class="object-view"><img src="media/examples/chair-pgnet.webp" width="320" height="280" alt="Chair completed by PGNet"></span>
+            <span>PGNet <span>(Ours)</span></span>
+          </a>
+          <a data-result="gt" data-zoom href="media/examples/chair-gt.webp">
+            <span class="object-view"><img src="media/examples/chair-gt.webp" width="320" height="280" alt="Ground truth chair point cloud"></span>
+            <span>GT</span>
+          </a>
+        </div>
+        <figcaption class="fig-tools">
+          <div class="comparison-tools">
+            <button id="compare" aria-pressed="false"><svg aria-hidden="true"><use href="#i-compare"/></svg><span>Compare two</span></button>
+            <label class="select" hidden>
+              <span class="sr">Compare PGNet with</span>
+              <select id="baseline">
+                <option value="partial">Partial</option>
+                <option value="xmfnet">XMFnet</option>
+                <option value="egiinet" selected>EGIInet</option>
+                <option value="gt">GT</option>
+              </select>
+              <svg aria-hidden="true"><use href="#i-down"/></svg>
+            </label>
+            <button id="detail" aria-pressed="false" aria-label="Detail view of regions marked in Figure 3" title="Detail view of regions marked in Figure 3"><svg aria-hidden="true"><use href="#i-focus"/></svg><span>Detail</span></button>
+          </div>
+          <span id="gallery-status" role="status" class="sr">Chair · All five views</span>
+          <a class="figure-link" data-zoom href="media/qualitative.webp" data-title="Figure 3 · ShapeNet-ViPC" data-alt="Four rows show sofa, chair, car and lamp. Each row shows the partial input, XMFnet, EGIInet, PGNet and ground truth. Red boxes identify details compared in the paper."><svg aria-hidden="true"><use href="#i-expand"/></svg>Figure 3</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap block" id="method" aria-labelledby="method-title">
+      <h2 id="method-title">How PGNet works</h2>
+      <p class="lead">TRELLIS generates a mesh from the input image. PGNet samples 2,048 points from the mesh and uses the observed points to guide three stages of correction.</p>
+      <ol class="stages">
+        <li>
+          <span aria-hidden="true">01</span>
+          <h3>Corrective Dual-Feature Encoding</h3>
+          <p>Two encoders process the partial scan and the generated shape. A grounding transformer uses the scan to correct the features of the prior.</p>
+        </li>
+        <li>
+          <span aria-hidden="true">02</span>
+          <h3>Grounded Seed Generation</h3>
+          <p>The seed generator combines the corrected prior with local observations to place 512 points that outline the complete shape.</p>
+        </li>
+        <li>
+          <span aria-hidden="true">03</span>
+          <h3>Hierarchical Grounded Refinement</h3>
+          <p>Two Grounded Refinement Blocks use features from both sources to refine local geometry, first to 1,024 points and then to 2,048.</p>
+        </li>
+      </ol>
+      <figure class="architecture">
+        <a href="media/overview.webp" data-zoom data-title="Figure 2 · PriorGroundNet" aria-label="Enlarge the PGNet architecture">
+          <img loading="lazy" decoding="async" width="3360" height="1890" src="media/overview.webp" alt="PriorGroundNet architecture with two encoders, a seed generator and two Grounded Refinement Blocks. The lower panels detail seed formation and local feature association and upsampling.">
+        </a>
+        <figcaption class="fig-tools"><span>Figure 2<span class="sep">·</span>PGNet architecture</span><a class="figure-link" data-zoom href="media/overview.webp" data-title="Figure 2 · PriorGroundNet"><svg aria-hidden="true"><use href="#i-expand"/></svg>Expand</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap block" id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Results on ShapeNet-ViPC</h2>
+      <p class="lead">PGNet achieves the lowest Chamfer Distance and highest F-Score in all eight categories. The averages below show the change from EGIInet to PGNet.</p>
+      <div class="metrics" aria-label="Average results compared with EGIInet">
+        <div>
+          <h3>Avg CD ↓ <span>× 10⁻³</span></h3>
+          <p><span>1.211</span> <span class="arrow">→</span> <strong>0.926</strong> <b>−23.5%</b></p>
+        </div>
+        <div>
+          <h3>Avg F-Score@0.001 ↑</h3>
+          <p><span>0.836</span> <span class="arrow">→</span> <strong>0.895</strong> <b>+7.1%</b></p>
+        </div>
+      </div>
+      <div class="result-tabs" role="tablist" aria-label="Experiments">
+        <button role="tab" id="tab-cd" aria-controls="panel-cd" aria-selected="true" tabindex="0">Chamfer Distance ↓</button>
+        <button role="tab" id="tab-fscore" aria-controls="panel-fscore" aria-selected="false" tabindex="-1">F-Score ↑</button>
+        <button role="tab" id="tab-comparison" aria-controls="panel-comparison" aria-selected="false" tabindex="-1">Paradigm comparison</button>
+        <button role="tab" id="tab-ablation" aria-controls="panel-ablation" aria-selected="false" tabindex="-1">Module ablation</button>
+      </div>
+      <div role="tabpanel" aria-labelledby="tab-cd" id="panel-cd" class="experiment" tabindex="0">
+        <figure>
+          <figcaption>Chamfer Distance × 10⁻³ ↓</figcaption>
+          <div class="plot"></div>
+        </figure>
+        <p class="note">Lower CD indicates closer agreement with the target point cloud.</p>
+        <details>
+          <summary>All 11 methods<svg aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <div class="table-wrap">
+            <table>
+              <caption>Table 2 · Chamfer Distance × 10⁻³ ↓</caption>
+              <thead><tr><th scope="col">Method</th><th scope="col">Avg</th><th scope="col">Airplane</th><th scope="col">Cabinet</th><th scope="col">Car</th><th scope="col">Chair</th><th scope="col">Lamp</th><th scope="col">Sofa</th><th scope="col">Table</th><th scope="col">Watercraft</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">FoldingNet</th><td data-label="Avg">6.271</td><td data-label="Airplane">5.242</td><td data-label="Cabinet">6.958</td><td data-label="Car">5.307</td><td data-label="Chair">8.823</td><td data-label="Lamp">6.504</td><td data-label="Sofa">6.368</td><td data-label="Table">7.080</td><td data-label="Watercraft">3.882</td></tr>
+                <tr><th scope="row">PCN</th><td data-label="Avg">5.619</td><td data-label="Airplane">4.246</td><td data-label="Cabinet">6.409</td><td data-label="Car">4.840</td><td data-label="Chair">7.441</td><td data-label="Lamp">6.331</td><td data-label="Sofa">5.668</td><td data-label="Table">6.508</td><td data-label="Watercraft">3.510</td></tr>
+                <tr><th scope="row">TopNet</th><td data-label="Avg">4.976</td><td data-label="Airplane">3.710</td><td data-label="Cabinet">5.629</td><td data-label="Car">4.530</td><td data-label="Chair">6.391</td><td data-label="Lamp">5.547</td><td data-label="Sofa">5.281</td><td data-label="Table">5.381</td><td data-label="Watercraft">3.350</td></tr>
+                <tr><th scope="row">PoinTr</th><td data-label="Avg">2.851</td><td data-label="Airplane">1.686</td><td data-label="Cabinet">4.001</td><td data-label="Car">3.203</td><td data-label="Chair">3.111</td><td data-label="Lamp">2.928</td><td data-label="Sofa">3.507</td><td data-label="Table">2.845</td><td data-label="Watercraft">1.737</td></tr>
+                <tr><th scope="row">SeedFormer</th><td data-label="Avg">2.902</td><td data-label="Airplane">1.716</td><td data-label="Cabinet">4.049</td><td data-label="Car">3.392</td><td data-label="Chair">3.151</td><td data-label="Lamp">3.226</td><td data-label="Sofa">3.603</td><td data-label="Table">2.803</td><td data-label="Watercraft">1.679</td></tr>
+                <tr><th scope="row">PointAttN</th><td data-label="Avg">2.853</td><td data-label="Airplane">1.613</td><td data-label="Cabinet">3.969</td><td data-label="Car">3.257</td><td data-label="Chair">3.157</td><td data-label="Lamp">3.058</td><td data-label="Sofa">3.406</td><td data-label="Table">2.787</td><td data-label="Watercraft">1.872</td></tr>
+                <tr><th scope="row">ViPC</th><td data-label="Avg">3.308</td><td data-label="Airplane">1.760</td><td data-label="Cabinet">4.558</td><td data-label="Car">3.138</td><td data-label="Chair">2.476</td><td data-label="Lamp">2.867</td><td data-label="Sofa">4.481</td><td data-label="Table">4.990</td><td data-label="Watercraft">2.197</td></tr>
+                <tr><th scope="row">CSDN</th><td data-label="Avg">2.570</td><td data-label="Airplane">1.251</td><td data-label="Cabinet">3.670</td><td data-label="Car">2.977</td><td data-label="Chair">2.835</td><td data-label="Lamp">2.554</td><td data-label="Sofa">3.240</td><td data-label="Table">2.575</td><td data-label="Watercraft">1.742</td></tr>
+                <tr><th scope="row">XMFnet</th><td data-label="Avg">1.454</td><td data-label="Airplane">0.628</td><td data-label="Cabinet">1.938</td><td data-label="Car">1.753</td><td data-label="Chair">1.404</td><td data-label="Lamp">1.818</td><td data-label="Sofa">1.748</td><td data-label="Table">1.449</td><td data-label="Watercraft">0.894</td></tr>
+                <tr><th scope="row">EGIInet</th><td data-label="Avg">1.211</td><td data-label="Airplane">0.552</td><td data-label="Cabinet">1.922</td><td data-label="Car">1.659</td><td data-label="Chair">1.203</td><td data-label="Lamp">0.777</td><td data-label="Sofa">1.552</td><td data-label="Table">1.227</td><td data-label="Watercraft">0.803</td></tr>
+                <tr><th scope="row">PGNet (Ours)</th><td data-label="Avg">0.926</td><td data-label="Airplane">0.455</td><td data-label="Cabinet">1.111</td><td data-label="Car">1.303</td><td data-label="Chair">1.038</td><td data-label="Lamp">0.578</td><td data-label="Sofa">1.139</td><td data-label="Table">1.167</td><td data-label="Watercraft">0.615</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+      <div role="tabpanel" aria-labelledby="tab-fscore" id="panel-fscore" class="experiment" tabindex="0">
+        <figure>
+          <figcaption>F-Score@0.001 ↑</figcaption>
+          <div class="plot"></div>
+        </figure>
+        <p class="note">Higher F-Score indicates better agreement at the 0.001 threshold.</p>
+        <details>
+          <summary>All 11 methods<svg aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <div class="table-wrap">
+            <table>
+              <caption>Table 3 · F-Score@0.001 ↑</caption>
+              <thead><tr><th scope="col">Method</th><th scope="col">Avg</th><th scope="col">Airplane</th><th scope="col">Cabinet</th><th scope="col">Car</th><th scope="col">Chair</th><th scope="col">Lamp</th><th scope="col">Sofa</th><th scope="col">Table</th><th scope="col">Watercraft</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">FoldingNet</th><td data-label="Avg">0.331</td><td data-label="Airplane">0.432</td><td data-label="Cabinet">0.237</td><td data-label="Car">0.300</td><td data-label="Chair">0.204</td><td data-label="Lamp">0.360</td><td data-label="Sofa">0.249</td><td data-label="Table">0.351</td><td data-label="Watercraft">0.518</td></tr>
+                <tr><th scope="row">PCN</th><td data-label="Avg">0.407</td><td data-label="Airplane">0.578</td><td data-label="Cabinet">0.270</td><td data-label="Car">0.331</td><td data-label="Chair">0.323</td><td data-label="Lamp">0.456</td><td data-label="Sofa">0.293</td><td data-label="Table">0.431</td><td data-label="Watercraft">0.577</td></tr>
+                <tr><th scope="row">TopNet</th><td data-label="Avg">0.467</td><td data-label="Airplane">0.593</td><td data-label="Cabinet">0.358</td><td data-label="Car">0.405</td><td data-label="Chair">0.388</td><td data-label="Lamp">0.491</td><td data-label="Sofa">0.361</td><td data-label="Table">0.528</td><td data-label="Watercraft">0.615</td></tr>
+                <tr><th scope="row">PoinTr</th><td data-label="Avg">0.683</td><td data-label="Airplane">0.842</td><td data-label="Cabinet">0.516</td><td data-label="Car">0.545</td><td data-label="Chair">0.662</td><td data-label="Lamp">0.742</td><td data-label="Sofa">0.547</td><td data-label="Table">0.723</td><td data-label="Watercraft">0.780</td></tr>
+                <tr><th scope="row">SeedFormer</th><td data-label="Avg">0.688</td><td data-label="Airplane">0.835</td><td data-label="Cabinet">0.551</td><td data-label="Car">0.544</td><td data-label="Chair">0.668</td><td data-label="Lamp">0.777</td><td data-label="Sofa">0.555</td><td data-label="Table">0.716</td><td data-label="Watercraft">0.786</td></tr>
+                <tr><th scope="row">PointAttN</th><td data-label="Avg">0.662</td><td data-label="Airplane">0.841</td><td data-label="Cabinet">0.483</td><td data-label="Car">0.515</td><td data-label="Chair">0.638</td><td data-label="Lamp">0.729</td><td data-label="Sofa">0.512</td><td data-label="Table">0.699</td><td data-label="Watercraft">0.774</td></tr>
+                <tr><th scope="row">ViPC</th><td data-label="Avg">0.591</td><td data-label="Airplane">0.803</td><td data-label="Cabinet">0.451</td><td data-label="Car">0.512</td><td data-label="Chair">0.529</td><td data-label="Lamp">0.706</td><td data-label="Sofa">0.434</td><td data-label="Table">0.594</td><td data-label="Watercraft">0.730</td></tr>
+                <tr><th scope="row">CSDN</th><td data-label="Avg">0.695</td><td data-label="Airplane">0.862</td><td data-label="Cabinet">0.548</td><td data-label="Car">0.560</td><td data-label="Chair">0.669</td><td data-label="Lamp">0.761</td><td data-label="Sofa">0.557</td><td data-label="Table">0.729</td><td data-label="Watercraft">0.782</td></tr>
+                <tr><th scope="row">XMFnet</th><td data-label="Avg">0.797</td><td data-label="Airplane">0.957</td><td data-label="Cabinet">0.671</td><td data-label="Car">0.696</td><td data-label="Chair">0.809</td><td data-label="Lamp">0.791</td><td data-label="Sofa">0.719</td><td data-label="Table">0.823</td><td data-label="Watercraft">0.910</td></tr>
+                <tr><th scope="row">EGIInet</th><td data-label="Avg">0.836</td><td data-label="Airplane">0.969</td><td data-label="Cabinet">0.691</td><td data-label="Car">0.723</td><td data-label="Chair">0.847</td><td data-label="Lamp">0.919</td><td data-label="Sofa">0.756</td><td data-label="Table">0.857</td><td data-label="Watercraft">0.927</td></tr>
+                <tr><th scope="row">PGNet (Ours)</th><td data-label="Avg">0.895</td><td data-label="Airplane">0.985</td><td data-label="Cabinet">0.839</td><td data-label="Car">0.804</td><td data-label="Chair">0.887</td><td data-label="Lamp">0.954</td><td data-label="Sofa">0.850</td><td data-label="Table">0.881</td><td data-label="Watercraft">0.963</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+      <div role="tabpanel" aria-labelledby="tab-comparison" id="panel-comparison" class="experiment" tabindex="0">
+        <figure>
+          <figcaption>Inpaint vs. PGNet · CD × 10⁻³ ↓</figcaption>
+          <div class="plot"></div>
+        </figure>
+        <p class="note">Inpaint replaces the prior branch with a ResNet-18 image encoder. Both variants use the same training settings.</p>
+        <details>
+          <summary>Full paradigm comparison<svg aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <div class="table-wrap">
+            <table>
+              <caption>Table 1 · Paradigm comparison · CD × 10⁻³ ↓</caption>
+              <thead><tr><th scope="col">Method</th><th scope="col">Avg</th><th scope="col">Airplane</th><th scope="col">Cabinet</th><th scope="col">Car</th><th scope="col">Chair</th><th scope="col">Lamp</th><th scope="col">Sofa</th><th scope="col">Table</th><th scope="col">Watercraft</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Inpaint</th><td data-label="Avg">1.10</td><td data-label="Airplane">0.53</td><td data-label="Cabinet">1.57</td><td data-label="Car">1.48</td><td data-label="Chair">1.21</td><td data-label="Lamp">0.65</td><td data-label="Sofa">1.36</td><td data-label="Table">1.29</td><td data-label="Watercraft">0.71</td></tr>
+                <tr><th scope="row">PGNet</th><td data-label="Avg">0.93</td><td data-label="Airplane">0.46</td><td data-label="Cabinet">1.11</td><td data-label="Car">1.30</td><td data-label="Chair">1.04</td><td data-label="Lamp">0.58</td><td data-label="Sofa">1.14</td><td data-label="Table">1.17</td><td data-label="Watercraft">0.62</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+      <div role="tabpanel" aria-labelledby="tab-ablation" id="panel-ablation" class="experiment" tabindex="0">
+        <figure>
+          <figcaption>Module ablation · Cabinet</figcaption>
+          <div class="plot"></div>
+        </figure>
+        <p class="note">Each row removes one module from PGNet. The paper reports this study on the Cabinet category.</p>
+        <details>
+          <summary>Full ablation table<svg aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <div class="table-wrap">
+            <table>
+              <caption>Table 4 · Module ablation · Cabinet</caption>
+              <thead><tr><th scope="col">Model variant</th><th scope="col">CD ↓</th><th scope="col">F-Score ↑</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">w/o Prior Feature Grounding</th><td data-label="CD ↓">1.185</td><td data-label="F-Score ↑">0.827</td></tr>
+                <tr><th scope="row">w/o Seed Grounding</th><td data-label="CD ↓">1.219</td><td data-label="F-Score ↑">0.821</td></tr>
+                <tr><th scope="row">w/o Dual-Source Association</th><td data-label="CD ↓">1.324</td><td data-label="F-Score ↑">0.803</td></tr>
+                <tr><th scope="row">w/o Structure-Aware</th><td data-label="CD ↓">1.275</td><td data-label="F-Score ↑">0.800</td></tr>
+                <tr><th scope="row">PGNet (Full Model)</th><td data-label="CD ↓">1.111</td><td data-label="F-Score ↑">0.839</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="citation" class="wrap block" aria-labelledby="citation-title">
+      <div class="section-head">
+        <h2 id="citation-title">Citation</h2>
+        <button id="copy"><svg aria-hidden="true"><use href="#i-copy"/></svg><span role="status">Copy</span></button>
+      </div>
+      <pre><code id="bibtex">@inproceedings{luo2026rethinking,
+  author    = {Wang Luo and Di Wu and Hengyuan Na and Yinlin Zhu and Miao Hu and Guocong Quan},
+  title     = {Rethinking Multimodal Point Cloud Completion: A Completion-by-Correction Perspective},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume    = {40},
+  number    = {9},
+  pages     = {7680--7688},
+  year      = {2026},
+  doi       = {10.1609/aaai.v40i9.37710}
+}</code></pre>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><img src="media/mark.svg" width="22" height="23" alt="PGNet logo">PGNet</a>
+    <a href="https://doi.org/10.1609/aaai.v40i9.37710">AAAI 2026</a>
+    <a href="https://arxiv.org/abs/2511.12170">arXiv</a>
+    <a href="https://github.com/RobWonn/PGNet">GitHub</a>
+    <a href="https://huggingface.co/datasets/Wang131/ShapeNetViPC-Gen">Dataset</a>
+    <a href="https://huggingface.co/datasets/Wang131/PGNet_ckpt">Checkpoints</a>
+    <a href="#top" class="back" aria-label="Back to top"><svg aria-hidden="true"><use href="#i-up"/></svg></a>
+  </footer>
+
+  <dialog id="viewer" aria-labelledby="figure-title">
+    <div class="viewer-head">
+      <h2 id="figure-title">Paper figure</h2>
+      <div class="switch" role="group" aria-label="Zoom">
+        <button data-scale="fit" aria-pressed="true">Fit</button>
+        <button data-scale="1" aria-pressed="false">100%</button>
+        <button data-scale="2" aria-pressed="false">200%</button>
+      </div>
+      <button id="close" aria-label="Close figure" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="viewport" tabindex="0" aria-label="Figure. Drag or use the arrow keys to pan when zoomed."></div>
+  </dialog>
+</body>
+</html>

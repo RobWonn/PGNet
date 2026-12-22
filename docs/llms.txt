@@ -1,0 +1,134 @@
+# PGNet (PriorGroundNet)
+
+> PGNet (PriorGroundNet) turns a single RGB image into a complete 3D shape prior, then uses a partial point cloud to correct the prior in feature space. The authors call this approach Completion-by-Correction.
+
+## Paper
+
+- Title — Rethinking Multimodal Point Cloud Completion: A Completion-by-Correction Perspective
+- Authors — Wang Luo, Di Wu, Hengyuan Na, Yinlin Zhu, Miao Hu, Guocong Quan. Di Wu is the corresponding author.
+- Affiliations — Sun Yat-sen University, Guangzhou, China and Guangzhou Yunshan Research Institute of Artificial Intelligence Security, Guangzhou, China.
+- Venue — AAAI 2026, Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 40, No. 9, pp. 7680–7688.
+- Published — 2026-03-14. First submitted to arXiv on 2025-11-15.
+- [Official paper · DOI 10.1609/aaai.v40i9.37710](https://doi.org/10.1609/aaai.v40i9.37710)
+- [arXiv:2511.12170](https://arxiv.org/abs/2511.12170)
+- [Full paper PDF](https://arxiv.org/pdf/2511.12170)
+
+## Resources
+
+- [Project Page](https://robwonn.github.io/PGNet/)
+- [Source code](https://github.com/RobWonn/PGNet)
+- [Software license · Apache-2.0](https://github.com/RobWonn/PGNet/blob/main/LICENSE)
+- [ShapeNetViPC-Gen · TRELLIS priors](https://huggingface.co/datasets/Wang131/ShapeNetViPC-Gen)
+- [PGNet_ckpt · pretrained weights](https://huggingface.co/datasets/Wang131/PGNet_ckpt)
+- [Original ShapeNet-ViPC data](https://github.com/Hydrogenion/ViPC)
+- [Interactive qualitative comparisons](https://robwonn.github.io/PGNet/#qualitative)
+- [Architecture and method](https://robwonn.github.io/PGNet/#method)
+- [Results](https://robwonn.github.io/PGNet/#results)
+
+## How PGNet works
+
+Inpainting predicts the missing geometry from fused image and point cloud features. In PGNet, TRELLIS generates a mesh from the RGB image. Poisson disk sampling supplies a 2,048-point prior.
+
+1. **Corrective Dual-Feature Encoding** — Two encoders process the partial scan and the generated shape. A grounding transformer uses the scan to correct the features of the prior.
+2. **Grounded Seed Generation** — The seed generator combines the corrected prior with local observations to place 512 points that outline the complete shape.
+3. **Hierarchical Grounded Refinement** — Two Grounded Refinement Blocks use features from both sources to refine local geometry, first to 1,024 points and then to 2,048.
+
+## Interactive 3D Completion-by-Correction
+
+[Explore seven ShapeNet-ViPC examples](https://robwonn.github.io/PGNet/#qualitative) from the Airplane, Chair, Car, Sofa, Table, Lamp, and Watercraft categories. Each example pairs an RGB image with a partial scan (3,500 points), a TRELLIS prior (2,048 points), a PGNet prediction, and ground truth (2,048 points). Switch between the coarse seeds (512 points) and the fine output (2,048 points).
+
+The scan, both PGNet outputs, and ground truth share a coordinate frame. The prior retains its original orientation and is centered and scaled separately for display. All four point clouds rotate together. The Baselines view shows the separate comparisons from Figure 3 of the paper.
+
+## ShapeNet-ViPC results
+
+PGNet achieved the lowest Chamfer Distance (CD) and highest F-Score in each of the eight evaluated categories. Relative to EGIInet, average CD went from 1.211 to 0.926 (−23.5%) and average F-Score@0.001 went from 0.836 to 0.895 (+7.1%). CD is in units of 10⁻³. Lower CD and higher F-Score are better.
+
+In Table 1, Inpaint uses a ResNet-18 image encoder in place of the generative prior branch. Table 1 reports two decimal places. Tables 2–4 report three.
+
+### Table 1 · Paradigm comparison · CD × 10⁻³ ↓
+
+| Method | Avg | Airplane | Cabinet | Car | Chair | Lamp | Sofa | Table | Watercraft |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Inpaint | 1.10 | 0.53 | 1.57 | 1.48 | 1.21 | 0.65 | 1.36 | 1.29 | 0.71 |
+| PGNet | 0.93 | 0.46 | 1.11 | 1.30 | 1.04 | 0.58 | 1.14 | 1.17 | 0.62 |
+
+### Table 2 · Chamfer Distance × 10⁻³ ↓
+
+| Method | Avg | Airplane | Cabinet | Car | Chair | Lamp | Sofa | Table | Watercraft |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| FoldingNet | 6.271 | 5.242 | 6.958 | 5.307 | 8.823 | 6.504 | 6.368 | 7.080 | 3.882 |
+| PCN | 5.619 | 4.246 | 6.409 | 4.840 | 7.441 | 6.331 | 5.668 | 6.508 | 3.510 |
+| TopNet | 4.976 | 3.710 | 5.629 | 4.530 | 6.391 | 5.547 | 5.281 | 5.381 | 3.350 |
+| PoinTr | 2.851 | 1.686 | 4.001 | 3.203 | 3.111 | 2.928 | 3.507 | 2.845 | 1.737 |
+| SeedFormer | 2.902 | 1.716 | 4.049 | 3.392 | 3.151 | 3.226 | 3.603 | 2.803 | 1.679 |
+| PointAttN | 2.853 | 1.613 | 3.969 | 3.257 | 3.157 | 3.058 | 3.406 | 2.787 | 1.872 |
+| ViPC | 3.308 | 1.760 | 4.558 | 3.138 | 2.476 | 2.867 | 4.481 | 4.990 | 2.197 |
+| CSDN | 2.570 | 1.251 | 3.670 | 2.977 | 2.835 | 2.554 | 3.240 | 2.575 | 1.742 |
+| XMFnet | 1.454 | 0.628 | 1.938 | 1.753 | 1.404 | 1.818 | 1.748 | 1.449 | 0.894 |
+| EGIInet | 1.211 | 0.552 | 1.922 | 1.659 | 1.203 | 0.777 | 1.552 | 1.227 | 0.803 |
+| PGNet (Ours) | 0.926 | 0.455 | 1.111 | 1.303 | 1.038 | 0.578 | 1.139 | 1.167 | 0.615 |
+
+### Table 3 · F-Score@0.001 ↑
+
+| Method | Avg | Airplane | Cabinet | Car | Chair | Lamp | Sofa | Table | Watercraft |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| FoldingNet | 0.331 | 0.432 | 0.237 | 0.300 | 0.204 | 0.360 | 0.249 | 0.351 | 0.518 |
+| PCN | 0.407 | 0.578 | 0.270 | 0.331 | 0.323 | 0.456 | 0.293 | 0.431 | 0.577 |
+| TopNet | 0.467 | 0.593 | 0.358 | 0.405 | 0.388 | 0.491 | 0.361 | 0.528 | 0.615 |
+| PoinTr | 0.683 | 0.842 | 0.516 | 0.545 | 0.662 | 0.742 | 0.547 | 0.723 | 0.780 |
+| SeedFormer | 0.688 | 0.835 | 0.551 | 0.544 | 0.668 | 0.777 | 0.555 | 0.716 | 0.786 |
+| PointAttN | 0.662 | 0.841 | 0.483 | 0.515 | 0.638 | 0.729 | 0.512 | 0.699 | 0.774 |
+| ViPC | 0.591 | 0.803 | 0.451 | 0.512 | 0.529 | 0.706 | 0.434 | 0.594 | 0.730 |
+| CSDN | 0.695 | 0.862 | 0.548 | 0.560 | 0.669 | 0.761 | 0.557 | 0.729 | 0.782 |
+| XMFnet | 0.797 | 0.957 | 0.671 | 0.696 | 0.809 | 0.791 | 0.719 | 0.823 | 0.910 |
+| EGIInet | 0.836 | 0.969 | 0.691 | 0.723 | 0.847 | 0.919 | 0.756 | 0.857 | 0.927 |
+| PGNet (Ours) | 0.895 | 0.985 | 0.839 | 0.804 | 0.887 | 0.954 | 0.850 | 0.881 | 0.963 |
+
+### Table 4 · Module ablation · Cabinet
+
+| Model variant | CD ↓ | F-Score ↑ |
+| :--- | ---: | ---: |
+| w/o Prior Feature Grounding | 1.185 | 0.827 |
+| w/o Seed Grounding | 1.219 | 0.821 |
+| w/o Dual-Source Association | 1.324 | 0.803 |
+| w/o Structure-Aware | 1.275 | 0.800 |
+| PGNet (Full Model) | 1.111 | 0.839 |
+
+## Quickstart
+
+Use the [repository setup guide](https://github.com/RobWonn/PGNet#environment) and a CUDA development environment compatible with PyTorch 2.4.0 and CUDA 12.1. Run these commands from the same shell.
+
+```bash
+git clone https://github.com/RobWonn/PGNet.git
+cd PGNet
+conda env create -f environment.yml
+conda activate pgnet
+python -m pip install --no-build-isolation ./extensions/pointnet2_ops_lib
+python -m pip install --no-build-isolation ./extensions/vox2seq
+python -m pip install --no-build-isolation ./metrics/chamfer_dist
+python -m pip install --no-build-isolation ./metrics/EMD
+```
+
+For the airplane example, set `dataset.data_path` in `configs/ShapeNet-ViPC/PGNet/airplane.yaml` to the ShapeNetViPC-Dataset root. Follow the [data layout](https://github.com/RobWonn/PGNet#data-preparation) for the original partial points, targets, views and split lists. Place the precomputed priors under `ShapeNetViPC-Gen/trellis/poisson_disk/num_points_2048/`. Download the matching airplane checkpoint and substitute its path below.
+
+```bash
+python inference.py \
+  -C configs/ShapeNet-ViPC/PGNet/airplane.yaml \
+  -M /path/to/checkpoints/best_step_xxxx_xxx.pth \
+  --device cuda:0
+```
+
+## BibTeX
+
+```bibtex
+@inproceedings{luo2026rethinking,
+  author    = {Wang Luo and Di Wu and Hengyuan Na and Yinlin Zhu and Miao Hu and Guocong Quan},
+  title     = {Rethinking Multimodal Point Cloud Completion: A Completion-by-Correction Perspective},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume    = {40},
+  number    = {9},
+  pages     = {7680--7688},
+  year      = {2026},
+  doi       = {10.1609/aaai.v40i9.37710}
+}
+```

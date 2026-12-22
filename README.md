@@ -3,6 +3,9 @@
   <strong>AAAI 2026</strong> · <a href="https://doi.org/10.1609/aaai.v40i9.37710">DOI: 10.1609/aaai.v40i9.37710</a> · <a href="https://arxiv.org/abs/2511.12170">arXiv:2511.12170</a>
 </p>
 <p align="center">
+  <a href="https://robwonn.github.io/PGNet/">
+    <img src="https://img.shields.io/badge/Project_Page-007D70?logo=googlechrome&logoColor=white" alt="PGNet Project Page">
+  </a>
   <!-- AAAI 2026 paper -->
   <a href="https://doi.org/10.1609/aaai.v40i9.37710">
     <img src="https://img.shields.io/badge/AAAI_2026-Paper-0052cc" alt="AAAI 2026 Paper">
@@ -27,7 +30,7 @@
 
 ## Overview
 
-Official PyTorch implementation of **PGNet** from *"Rethinking Multimodal Point Cloud Completion: A Completion-by-Correction Perspective"* ([**AAAI 2026**](https://doi.org/10.1609/aaai.v40i9.37710), [arXiv:2511.12170](https://arxiv.org/abs/2511.12170)) by Wang Luo, Di Wu, Hengyuan Na, Yinlin Zhu, Miao Hu, and Guocong Quan (Sun Yat-sen University). PGNet shifts multimodal 3D point cloud completion from Completion-by-Inpainting to **Completion-by-Correction**: instead of synthesizing missing geometry from fused features, it initializes from a topologically complete image-to-3D generative prior (e.g., Microsoft TRELLIS) and corrects it in feature space using partial point cloud observations via dual-feature encoding and hierarchical grounded refinement. Evaluated across 8 **ShapeNetViPC** categories (`airplane`, `cabinet`, `car`, `chair`, `couch`, `lamp`, `table`, `watercraft`), PGNet reduces average Chamfer Distance (L2) by **23.5%** and improves average F-Score by **7.1%** over previous state-of-the-art methods.
+Official PyTorch implementation of **PGNet** from *"Rethinking Multimodal Point Cloud Completion: A Completion-by-Correction Perspective"* ([**Project Page**](https://robwonn.github.io/PGNet/), [**AAAI 2026**](https://doi.org/10.1609/aaai.v40i9.37710), [arXiv:2511.12170](https://arxiv.org/abs/2511.12170)) by Wang Luo, Di Wu, Hengyuan Na, Yinlin Zhu, Miao Hu, and Guocong Quan (Sun Yat-sen University). PGNet shifts multimodal 3D point cloud completion from Completion-by-Inpainting to **Completion-by-Correction**: instead of synthesizing missing geometry from fused features, it initializes from a topologically complete image-to-3D generative prior (e.g., Microsoft TRELLIS) and corrects it in feature space using partial point cloud observations via dual-feature encoding and hierarchical grounded refinement. Evaluated across 8 **ShapeNetViPC** categories (`airplane`, `cabinet`, `car`, `chair`, `couch`, `lamp`, `table`, `watercraft`), PGNet reduces average Chamfer Distance (L2) by **23.5%** and improves average F-Score by **7.1%** over previous state-of-the-art methods.
 
 The main components of this repo include:
 
