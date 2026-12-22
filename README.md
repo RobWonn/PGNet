@@ -1,16 +1,23 @@
-<h2 align="center">Rethinking Multimodal Point Cloud Completion: <br/>A Completion-by-Correction Perspective</h2>
+<h1 align="center">PGNet: Rethinking Multimodal Point Cloud Completion:<br/>A Completion-by-Correction Perspective</h1>
 <p align="center">
+  <strong>AAAI 2026</strong> · <a href="https://doi.org/10.1609/aaai.v40i9.37710">DOI: 10.1609/aaai.v40i9.37710</a> · <a href="https://arxiv.org/abs/2511.12170">arXiv:2511.12170</a>
+</p>
+<p align="center">
+  <!-- AAAI 2026 paper -->
+  <a href="https://doi.org/10.1609/aaai.v40i9.37710">
+    <img src="https://img.shields.io/badge/AAAI_2026-Paper-0052cc" alt="AAAI 2026 Paper">
+  </a>
   <!-- arXiv paper -->
   <a href="https://arxiv.org/abs/2511.12170">
-    <img src="https://img.shields.io/badge/arXiv-Paper-red?logo=arxiv&logoColor=white" alt="arXiv">
+    <img src="https://img.shields.io/badge/arXiv-2511.12170-b31b1b?logo=arxiv&logoColor=white" alt="arXiv:2511.12170">
   </a>
   <!-- Hugging Face: dataset -->
   <a href="https://huggingface.co/datasets/Wang131/ShapeNetViPC-Gen">
-    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset-blue" alt="Hugging Face Dataset">
+    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset-blue" alt="Hugging Face Dataset: Wang131/ShapeNetViPC-Gen">
   </a>
   <!-- Hugging Face: checkpoints -->
   <a href="https://huggingface.co/datasets/Wang131/PGNet_ckpt">
-    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Checkpoints-orange" alt="Hugging Face Checkpoints">
+    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Checkpoints-orange" alt="Hugging Face Checkpoints: Wang131/PGNet_ckpt">
   </a>
   <!-- License -->
   <a href="LICENSE">
@@ -20,7 +27,7 @@
 
 ## Overview
 
-This repository contains the official implementation for "Rethinking Multimodal Point Cloud Completion: A Completion-by-Correction Perspective" (AAAI 2026), which introduces PGNet — a multimodal point cloud completion framework that shifts from the traditional Completion-by-Inpainting paradigm to a more robust Completion-by-Correction strategy. Instead of synthesizing missing geometry from fused features, PGNet starts with a topologically complete generative prior (via an image-to-3D model) and corrects it using partial point cloud observations. By grounding a complete scaffold with reliable geometric cues, PGNet achieves state-of-the-art performance on ShapeNet-ViPC with significantly improved structural consistency and geometric fidelity.
+Official PyTorch implementation of **PGNet** from *"Rethinking Multimodal Point Cloud Completion: A Completion-by-Correction Perspective"* ([**AAAI 2026**](https://doi.org/10.1609/aaai.v40i9.37710), [arXiv:2511.12170](https://arxiv.org/abs/2511.12170)) by Wang Luo, Di Wu, Hengyuan Na, Yinlin Zhu, Miao Hu, and Guocong Quan (Sun Yat-sen University). PGNet shifts multimodal 3D point cloud completion from Completion-by-Inpainting to **Completion-by-Correction**: instead of synthesizing missing geometry from fused features, it initializes from a topologically complete image-to-3D generative prior (e.g., Microsoft TRELLIS) and corrects it in feature space using partial point cloud observations via dual-feature encoding and hierarchical grounded refinement. Evaluated across 8 **ShapeNetViPC** categories (`airplane`, `cabinet`, `car`, `chair`, `couch`, `lamp`, `table`, `watercraft`), PGNet reduces average Chamfer Distance (L2) by **23.5%** and improves average F-Score by **7.1%** over previous state-of-the-art methods.
 
 The main components of this repo include:
 
@@ -90,7 +97,7 @@ Assume the dataset root is:
 as well as **`train_list.txt`** and **`test_list.txt`** are directly taken from the
 official **ShapeNetViPC** dataset. Please refer to the official ShapeNetViPC repo ([Hydrogenion/ViPC](https://github.com/Hydrogenion/ViPC)) for obtaining the original data.
 
-## Generate Prior Point Clouds(Trellis)
+## Generate Prior Point Clouds (TRELLIS)
 
 Prior point clouds generated with Microsoft TRELLIS are saved under the following directory structure:
 

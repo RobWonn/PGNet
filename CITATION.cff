@@ -1,0 +1,67 @@
+cff-version: 1.2.0
+message: "If you use PGNet or ShapeNetViPC-Gen in your research, please cite the AAAI 2026 paper below."
+type: software
+title: "PGNet: Rethinking Multimodal Point Cloud Completion — A Completion-by-Correction Perspective"
+abstract: "Official PyTorch implementation of PGNet (AAAI 2026), a Completion-by-Correction framework for multimodal 3D point cloud completion that grounds a complete image-to-3D generative prior with partial point cloud observations on ShapeNetViPC."
+repository-code: "https://github.com/RobWonn/PGNet"
+url: "https://arxiv.org/abs/2511.12170"
+license: Apache-2.0
+keywords:
+  - point cloud completion
+  - multimodal 3D vision
+  - completion-by-correction
+  - PGNet
+  - ShapeNetViPC
+  - image-to-3D
+  - TRELLIS
+  - AAAI 2026
+authors:
+  - family-names: Luo
+    given-names: Wang
+    affiliation: "Sun Yat-sen University"
+  - family-names: Wu
+    given-names: Di
+    affiliation: "Sun Yat-sen University"
+  - family-names: Na
+    given-names: Hengyuan
+    affiliation: "Sun Yat-sen University"
+  - family-names: Zhu
+    given-names: Yinlin
+    affiliation: "Sun Yat-sen University"
+  - family-names: Hu
+    given-names: Miao
+    affiliation: "Sun Yat-sen University"
+  - family-names: Quan
+    given-names: Guocong
+    affiliation: "Sun Yat-sen University"
+preferred-citation:
+  type: conference-paper
+  title: "Rethinking Multimodal Point Cloud Completion: A Completion-by-Correction Perspective"
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence"
+  volume: 40
+  issue: 9
+  start: 7680
+  end: 7688
+  year: 2026
+  doi: "10.1609/aaai.v40i9.37710"
+  url: "https://arxiv.org/abs/2511.12170"
+  identifiers:
+    - type: doi
+      value: "10.1609/aaai.v40i9.37710"
+      description: "AAAI 2026 proceedings DOI"
+    - type: other
+      value: "arXiv:2511.12170"
+      description: "arXiv preprint identifier"
+  authors:
+    - family-names: Luo
+      given-names: Wang
+    - family-names: Wu
+      given-names: Di
+    - family-names: Na
+      given-names: Hengyuan
+    - family-names: Zhu
+      given-names: Yinlin
+    - family-names: Hu
+      given-names: Miao
+    - family-names: Quan
+      given-names: Guocong
