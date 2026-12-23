@@ -35,9 +35,9 @@ Inpainting predicts the missing geometry from fused image and point cloud featur
 
 ## Interactive 3D Completion-by-Correction
 
-[Explore seven ShapeNet-ViPC examples](https://robwonn.github.io/PGNet/#qualitative) from the Airplane, Chair, Car, Sofa, Table, Lamp, and Watercraft categories. Each example pairs an RGB image with a partial scan (3,500 points), a TRELLIS prior (2,048 points), a PGNet prediction, and ground truth (2,048 points). Switch between the coarse seeds (512 points) and the fine output (2,048 points).
+[Explore 24 interactive 3D examples](https://robwonn.github.io/PGNet/#qualitative) across all 8 ShapeNet-ViPC categories (3 per category). The gallery follows the paper order of Airplane, Cabinet, Car, Chair, Lamp, Sofa, Table, and Watercraft. Each example pairs an RGB image with a partial scan (3,500 points), a TRELLIS prior (2,048 points), a PGNet prediction, and ground truth (2,048 points). Switch between the coarse seeds (512 points) and the fine output (2,048 points).
 
-The scan, both PGNet outputs, and ground truth share a coordinate frame. The prior retains its original orientation and is centered and scaled separately for display. All four point clouds rotate together. The Baselines view shows the separate comparisons from Figure 3 of the paper.
+The scan, both PGNet outputs, and ground truth share a coordinate frame. The prior retains its original orientation and is centered and scaled separately for display. Each row synchronizes the rotation of its four point clouds. Drag to inspect one row, or play all three together. The Baselines view shows the separate comparisons from Figure 3 of the paper.
 
 ## ShapeNet-ViPC results
 

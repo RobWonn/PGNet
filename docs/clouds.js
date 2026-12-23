@@ -37,31 +37,43 @@
     return {yaw, pitch, scan, prior, coarse, fine, truth};
   }
 
-  function palette(far, near) {
+  function palette(far, mid, near) {
     return Array.from({length: levels}, (_, i) => {
-      return far.map((v, k) => Math.round(v + (near[k] - v) * i / (levels - 1)));
+      const t = i / (levels - 1);
+      const [a, b] = t < .5 ? [far, mid] : [mid, near];
+      return a.map((v, k) => Math.round(v + (b[k] - v) * (t < .5 ? 2 * t : 2 * t - 1)));
     });
   }
   const colors = [
-    palette([161, 202, 237], [19, 78, 153]),
-    palette([179, 194, 226], [55, 72, 132]),
-    palette([137, 219, 195], [0, 100, 89]),
-    palette([175, 192, 205], [32, 51, 68]),
+    palette([165, 212, 240], [47, 115, 195], [12, 57, 127]),
+    palette([175, 192, 236], [93, 111, 180], [42, 51, 111]),
+    palette([127, 220, 194], [8, 141, 116], [1, 61, 67]),
+    palette([179, 199, 216], [88, 113, 134], [22, 40, 57]),
   ];
 
   const section = one('#qualitative');
   const figure = one('#clouds');
-  const grid = one('.cloud-grid');
+  const container = one('.cloud-rows', figure);
+  const first = one('.cloud-grid', container);
   const play = one('#play');
   const status = one('#cloud-status');
-  const canvases = all('canvas', grid);
-  const contexts = canvases.map(el => el.getContext('2d', {alpha: false}));
-  if (contexts.some(ctx => !ctx) || !window.fetch || location.protocol === 'file:') return;
   const cache = new Map();
   let selected = one('[data-sample][aria-pressed="true"]');
   let displayed = selected;
-  let sample, drag, previous, pendingFrame;
-  let yaw = 0, pitch = 0, stage = 'fine', playing = false, visible = false;
+  let drag, pendingFrame;
+  let stage = 'fine', playing = true;
+
+  // Keep the first example as the non-scripted figure. The other two rows
+  // share its structure, but get their own cameras and canvas buffers.
+  if (!window.fetch || location.protocol === 'file:') return;
+  const template = first.cloneNode(true);
+  all('img', template).forEach(img => img.remove());
+  const rows = [first, template, template.cloneNode(true)].map(grid => {
+    const contexts = all('canvas', grid).map(canvas => canvas.getContext('2d', {alpha: false}));
+    return {grid, contexts, visible: false, previous: 0, dirty: false};
+  });
+  if (rows.some(row => row.contexts.includes(null))) return;
+  container.append(...rows.slice(1).map(row => row.grid));
 
   // Reuse one scratch buffer. Binning by camera depth makes drawing linear
   // in the point count. Render small antialiased circles directly into a
@@ -72,7 +84,7 @@
   const heads = new Int16Array(levels);
   function draw(ctx, xyz, shades, radius, cy, sy, cp, sp) {
     const size = ctx.canvas.width;
-    const center = size / 2, scale = size * .462;
+    const center = size / 2, scale = size * .476;
     heads.fill(-1);
     for (let i = 0, j = 0; i < xyz.length; i += 3, j++) {
       const x = xyz[i], y = xyz[i + 1], z = xyz[i + 2];
@@ -109,97 +121,130 @@
     ctx.putImageData(frame, 0, 0);
   }
 
-  function render(time) {
-    pendingFrame = 0;
-    if (!sample || figure.hidden || document.hidden) return;
-    if (playing && visible) {
-      if (previous) yaw += Math.min(time - previous, 60) * .00032;
-      previous = time;
-      invalidate();
-    }
+  function paint(row) {
+    const {sample, yaw, pitch} = row;
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
     const buffers = [sample.scan, sample.prior, sample[stage], sample.truth];
-    contexts.forEach((ctx, i) => {
-      const radius = i === 0 ? .0048 : i === 2 && stage === 'coarse' ? .0082 : .0059;
-      draw(ctx, buffers[i], colors[i], radius, cy, sy, cp, sp);
+    // Smaller dots keep the thin wing surfaces legible.
+    const radius = sample.airplane ? .0039 : .0051;
+    const radii = [.0042, radius, stage === 'coarse' ? .0079 : radius, radius];
+    row.contexts.forEach((ctx, i) => {
+      draw(ctx, buffers[i], colors[i], radii[i], cy, sy, cp, sp);
     });
-    grid.classList.add('live');
+    row.dirty = false;
+    if (!row.grid.classList.contains('live')) row.grid.classList.add('live');
   }
-  function invalidate() {
+
+  // Only run an animation loop while at least one row is in view.
+  // A data, camera or size change still gets one frame when paused.
+  function render(time) {
+    pendingFrame = 0;
+    if (figure.hidden || document.hidden) return;
+    for (const row of rows) {
+      if (!row.sample) continue;
+      if (playing && row.visible) {
+        if (row.previous) row.yaw += Math.min(time - row.previous, 60) * .00032;
+        row.previous = time;
+        row.dirty = true;
+        schedule();
+      }
+      if (row.dirty) paint(row);
+    }
+  }
+  function schedule() {
     if (!pendingFrame) pendingFrame = requestAnimationFrame(render);
   }
   function resize() {
-    const ratio = Math.min(3, Math.max(2, devicePixelRatio));
-    for (const canvas of canvases) {
-      const size = Math.round(canvas.parentElement.clientWidth * ratio);
-      if (size && size !== canvas.width) canvas.width = canvas.height = size;
-    }
-    invalidate();
+    const ratio = Math.min(2.5, Math.max(2, devicePixelRatio));
+    // On phones the prediction and truth tiles are wider than the inputs.
+    const sizes = rows[0].contexts.map(ctx => Math.round(ctx.canvas.parentElement.clientWidth * ratio));
+    sizes.forEach((size, i) => {
+      if (!size || size === rows[0].contexts[i].canvas.width) return;
+      for (const row of rows) {
+        const canvas = row.contexts[i].canvas;
+        canvas.width = canvas.height = size;
+        row.dirty = true;
+      }
+      schedule();
+    });
+  }
+  function restartClock() {
+    for (const row of rows) row.previous = 0;
+    schedule();
   }
   function setPlaying(on) {
     playing = on;
-    previous = 0;
     const verb = playing ? 'Pause' : 'Play';
     one('span', play).textContent = verb;
     play.setAttribute('aria-label', verb + ' rotation');
     one('use', play).setAttribute('href', playing ? '#i-pause' : '#i-play');
-    invalidate();
+    restartClock();
   }
-  function reset() {
-    if (!sample) return;
-    yaw = sample.yaw;
-    pitch = sample.pitch;
-    setPlaying(false);
+  function resetCamera(row) {
+    row.yaw = row.sample.yaw;
+    row.pitch = row.sample.pitch;
+    row.dirty = true;
   }
   function describe() {
-    const category = displayed.textContent;
-    const output = stage === 'fine' ? 'fine output, 2,048 points' : 'coarse seeds, 512 points';
+    const output = stage === 'fine' ? 'Fine output · 2,048 points' : 'Coarse seeds · 512 points';
     const labels = ['Partial scan, 3,500 points', 'Unaligned TRELLIS prior, 2,048 points',
       'PGNet ' + output, 'Ground truth, 2,048 points'];
-    canvases.forEach((el, i) => el.setAttribute('aria-label', category + ' · ' + labels[i]));
-    status.textContent = category + ' · PGNet ' + output;
+    for (const {contexts, sample} of rows) {
+      if (!sample) continue;
+      contexts.forEach(({canvas}, i) => canvas.setAttribute('aria-label', sample.label + ' · ' + labels[i]));
+    }
+    one('#stage-caption').textContent = output;
+    status.textContent = displayed.textContent + ' · 3 examples · PGNet ' + output;
   }
 
-  async function fetchSample(button) {
-    const base = 'media/clouds/' + button.dataset.sample;
-    const img = new Image();
-    img.src = base + '.png';
-    const [response] = await Promise.all([fetch(base + '.bin'), img.decode()]);
+  async function fetchSample(id, label) {
+    const base = 'media/clouds/' + id;
+    const url = base + '.png?v=4';
+    const poster = one('.sample-rgb', first);
+    const rgb = poster.getAttribute('src') === url ? poster : new Image();
+    rgb.loading = 'eager';
+    if (!rgb.src) rgb.src = url;
+    const [response] = await Promise.all([fetch(base + '.bin'), rgb.decode()]);
     if (!response.ok) throw new Error('3D sample unavailable');
-    return decode(await response.arrayBuffer());
+    rgb.className = 'sample-rgb';
+    rgb.alt = label + ' · single RGB input view';
+    return {...decode(await response.arrayBuffer()), label, rgb, airplane: id.startsWith('02691156_')};
   }
+
   async function choose(button) {
     selected = button;
     const error = one('#cloud-error');
     error.hidden = true;
-    grid.setAttribute('aria-busy', 'true');
-    if (!cache.has(button)) cache.set(button, fetchSample(button));
+    container.setAttribute('aria-busy', 'true');
+    if (!cache.has(button)) {
+      const ids = button.dataset.sample.split(' ');
+      const labels = button.dataset.labels.split('|');
+      cache.set(button, Promise.all(ids.map((id, i) => fetchSample(id, labels[i]))));
+    }
     try {
       const loaded = await cache.get(button);
-      // A later selection may have finished loading while this one was in flight.
+      // Swap the three examples together, even on rapid category changes.
       if (button !== selected) return;
       displayed = button;
-      sample = loaded;
-      const rgb = one('#sample-rgb');
-      const url = 'media/clouds/' + button.dataset.sample + '.png';
-      if (rgb.getAttribute('src') !== url) rgb.src = url;
-      rgb.alt = button.textContent + ' · single RGB input view';
-      rgb.style.transform = button.dataset.frame;
-      yaw = sample.yaw;
-      pitch = sample.pitch;
-      previous = 0;
+      rows.forEach((row, i) => {
+        const sample = loaded[i];
+        row.sample = sample;
+        one('.cloud-square', row.grid).replaceChildren(sample.rgb);
+        row.grid.setAttribute('aria-label', sample.label + '. Drag or use arrow keys to rotate this row. Home resets its view.');
+        resetCamera(row);
+      });
       describe();
-      resize();
+      restartClock();
     } catch {
       cache.delete(button);
       if (button === selected) {
         button.setAttribute('aria-pressed', 'false');
         displayed.setAttribute('aria-pressed', 'true');
-        one('span', error).textContent = 'Couldn’t load the ' + button.textContent.toLowerCase() + ' sample.';
+        one('span', error).textContent = 'Couldn’t load the ' + button.textContent.toLowerCase() + ' examples.';
         error.hidden = false;
       }
     } finally {
-      if (button === selected) grid.setAttribute('aria-busy', 'false');
+      if (button === selected) container.setAttribute('aria-busy', 'false');
     }
   }
 
@@ -208,83 +253,104 @@
     figure.hidden = one('#cloud-caption').hidden = !show3D;
     one('#gallery').hidden = one('#example-caption').hidden = show3D;
     if (show3D) {
-      previous = 0;
       resize();
+      restartClock();
     }
   });
   buttons('[data-sample]', choose);
   buttons('[data-stage]', button => {
     stage = button.dataset.stage;
+    for (const row of rows) row.dirty = true;
     describe();
-    invalidate();
+    schedule();
   });
   one('#retry').addEventListener('click', () => selected.click());
-  one('#reset-view').addEventListener('click', reset);
+  one('#reset-view').addEventListener('click', () => {
+    for (const row of rows) if (row.sample) resetCamera(row);
+    setPlaying(false);
+  });
   play.addEventListener('click', () => setPlaying(!playing));
 
-  function rotate(dx, dy) {
-    yaw += dx;
-    pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, pitch + dy));
-    invalidate();
+  function rotate(row, dx, dy) {
+    row.yaw += dx;
+    row.pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, row.pitch + dy));
+    row.dirty = true;
+    schedule();
   }
-  // A touch drag on a canvas is never a page fling. Otherwise Chromium
-  // can consume the next tap (e.g. Reset view) to stop inertial scrolling.
-  for (const canvas of canvases) {
-    canvas.addEventListener('touchstart', event => {
-      if (event.cancelable) event.preventDefault();
+  function attachControls(row) {
+    const {grid} = row;
+    grid.tabIndex = 0;
+    grid.addEventListener('pointerdown', event => {
+      if (!row.sample || !event.isPrimary || event.button !== 0 || !event.target.matches('canvas')) return;
+      drag = {id: event.pointerId, x: event.clientX, y: event.clientY, speed: Math.PI / event.target.clientWidth};
+      grid.setPointerCapture(drag.id);
+    });
+    grid.addEventListener('pointermove', event => {
+      if (!drag || drag.id !== event.pointerId) return;
+      const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+      if (!drag.active) {
+        // Leave vertical touch scrolling to the browser without pausing playback.
+        if (event.pointerType === 'touch' && Math.abs(dx) < Math.max(4, Math.abs(dy))) return;
+        drag.active = true;
+        setPlaying(false);
+        grid.classList.add('dragging');
+      }
+      rotate(row, dx * drag.speed, dy * drag.speed);
+      drag.x = event.clientX;
+      drag.y = event.clientY;
+    });
+    // Cancel the browser's fling only after a horizontal drag has started.
+    // Otherwise the first tap on Play after a fast swipe can be swallowed.
+    grid.addEventListener('touchmove', event => {
+      if (drag?.active && event.touches.length === 1 && event.cancelable) event.preventDefault();
     }, {passive: false});
+    grid.addEventListener('lostpointercapture', event => {
+      if (!drag || drag.id !== event.pointerId) return;
+      drag = null;
+      grid.classList.remove('dragging');
+    });
+    grid.addEventListener('keydown', event => {
+      if (!row.sample) return;
+      const delta = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[event.key];
+      if (!delta && event.key !== 'Home') return;
+      event.preventDefault();
+      setPlaying(false);
+      if (delta) rotate(row, delta[0] * DEG * 8, delta[1] * DEG * 8);
+      else resetCamera(row);
+    });
   }
-  grid.addEventListener('pointerdown', event => {
-    if (!sample || !event.isPrimary || event.button !== 0 || !event.target.matches('canvas')) return;
-    setPlaying(false);
-    drag = {id: event.pointerId, x: event.clientX, y: event.clientY, width: event.target.clientWidth};
-    grid.setPointerCapture(drag.id);
-    grid.classList.add('dragging');
-  });
-  grid.addEventListener('pointermove', event => {
-    if (!drag || drag.id !== event.pointerId) return;
-    const speed = Math.PI / drag.width;
-    rotate((event.clientX - drag.x) * speed, (event.clientY - drag.y) * speed);
-    drag.x = event.clientX;
-    drag.y = event.clientY;
-  });
-  grid.addEventListener('lostpointercapture', event => {
-    if (!drag || drag.id !== event.pointerId) return;
-    drag = null;
-    grid.classList.remove('dragging');
-  });
-  grid.addEventListener('keydown', event => {
-    if (event.key === 'Home') return reset();
-    const delta = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[event.key];
-    if (!delta) return;
-    event.preventDefault();
-    setPlaying(false);
-    rotate(delta[0] * DEG * 8, delta[1] * DEG * 8);
-  });
 
   section.classList.add('enhanced');
   one('#gallery').hidden = true;
   one('.view-switch').hidden = false;
+  rows.forEach(attachControls);
   setPlaying(true);
-  grid.tabIndex = 0;
-  grid.setAttribute('aria-label', 'Drag a point cloud or use the arrow keys to rotate all views. Home resets the camera.');
-  if (window.ResizeObserver) new ResizeObserver(resize).observe(grid);
-  else window.addEventListener('resize', resize);
-  document.addEventListener('visibilitychange', () => { previous = 0; invalidate(); });
+  resize();
+  if (window.ResizeObserver) {
+    const observer = new ResizeObserver(resize);
+    for (const ctx of rows[0].contexts) observer.observe(ctx.canvas.parentElement);
+  } else {
+    window.addEventListener('resize', resize);
+  }
+  document.addEventListener('visibilitychange', restartClock);
   if (window.IntersectionObserver) {
     const preload = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;
       preload.disconnect();
       if (!cache.size) choose(selected);
     }, {rootMargin: '120px'});
-    preload.observe(grid);
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      previous = 0;
-      invalidate();
-    }).observe(grid);
+    preload.observe(container);
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const row = rows.find(r => r.grid === entry.target);
+        row.visible = entry.isIntersecting;
+        row.previous = 0;
+      }
+      schedule();
+    });
+    for (const row of rows) observer.observe(row.grid);
   } else {
-    visible = true;
+    for (const row of rows) row.visible = true;
     choose(selected);
   }
 })();

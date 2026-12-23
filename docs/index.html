@@ -10,7 +10,7 @@
   <link rel="alternate" type="text/markdown" href="https://robwonn.github.io/PGNet/llms.txt">
   <link rel="icon" type="image/svg+xml" href="media/mark.svg">
   <link rel="preload" href="media/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <meta name="description" content="PGNet (PriorGroundNet) completes a partial point cloud by correcting a 3D shape generated from a single RGB image. Explore the method and ShapeNet-ViPC results from AAAI 2026.">
   <meta name="author" content="Wang Luo, Di Wu, Hengyuan Na, Yinlin Zhu, Miao Hu, Guocong Quan">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -42,12 +42,12 @@
   <meta name="citation_language" content="en">
   <meta property="og:title" content="PGNet · Completion-by-Correction | AAAI 2026">
   <meta property="og:description" content="PGNet (PriorGroundNet) completes a partial point cloud by correcting a 3D shape generated from a single RGB image. Explore the method and ShapeNet-ViPC results from AAAI 2026.">
-  <meta property="og:image" content="https://robwonn.github.io/PGNet/media/social.png?v=3">
-  <meta property="og:image:alt" content="PGNet, Rethinking Multimodal Point Cloud Completion, AAAI 2026. Airplane and car point clouds reconstructed by PGNet.">
+  <meta property="og:image" content="https://robwonn.github.io/PGNet/media/social.png?v=4">
+  <meta property="og:image:alt" content="PGNet, Rethinking Multimodal Point Cloud Completion, AAAI 2026. Business jet and tubular armchair point clouds reconstructed by PGNet.">
   <meta name="twitter:title" content="PGNet · Completion-by-Correction | AAAI 2026">
   <meta name="twitter:description" content="PGNet (PriorGroundNet) completes a partial point cloud by correcting a 3D shape generated from a single RGB image. Explore the method and ShapeNet-ViPC results from AAAI 2026.">
-  <meta name="twitter:image" content="https://robwonn.github.io/PGNet/media/social.png?v=3">
-  <meta name="twitter:image:alt" content="PGNet, Rethinking Multimodal Point Cloud Completion, AAAI 2026. Airplane and car point clouds reconstructed by PGNet.">
+  <meta name="twitter:image" content="https://robwonn.github.io/PGNet/media/social.png?v=4">
+  <meta name="twitter:image:alt" content="PGNet, Rethinking Multimodal Point Cloud Completion, AAAI 2026. Business jet and tubular armchair point clouds reconstructed by PGNet.">
   <meta property="og:url" content="https://robwonn.github.io/PGNet/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PGNet">
@@ -129,7 +129,7 @@
         "pageStart": "7680",
         "pageEnd": "7688",
         "pagination": "7680–7688",
-        "image": "https://robwonn.github.io/PGNet/media/social.png?v=3",
+        "image": "https://robwonn.github.io/PGNet/media/social.png?v=4",
         "encoding": {
           "@type": "MediaObject",
           "encodingFormat": "application/pdf",
@@ -380,7 +380,7 @@
   }
   </script>
   <script defer src="app.js"></script>
-  <script defer src="clouds.js?v=2"></script>
+  <script defer src="clouds.js?v=4"></script>
 </head>
 <body id="top">
   <a href="#main" class="skip">Skip to content</a>
@@ -424,8 +424,8 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="name">
-      <img class="art art-airplane" src="media/airplane-art.webp" width="960" height="640" alt="Airplane point cloud reconstructed by PGNet">
-      <img class="art art-car" src="media/car-art.webp" width="960" height="640" alt="Car point cloud reconstructed by PGNet">
+      <img class="art art-airplane" src="media/airplane-art.webp?v=4" width="960" height="640" alt="PGNet reconstruction of a swept-wing business jet viewed from above">
+      <img class="art art-chair" src="media/chair-art.webp?v=4" width="960" height="640" alt="PGNet reconstruction of a tubular armchair in three-quarter view">
       <h1 id="name">PG<span>Net</span></h1>
       <p class="title">Rethinking Multimodal <br class="mobile-break">Point Cloud Completion:<br> <span>A Completion-by-Correction Perspective</span></p>
       <ul class="authors" aria-label="Paper authors">
@@ -511,72 +511,94 @@
       <div class="section-head">
         <div>
           <h2 id="qual-title">Qualitative comparisons</h2>
-          <p>ShapeNet-ViPC<span class="sep">·</span><span id="cloud-caption">7 categories</span><span id="example-caption" hidden>Four examples from Figure 3</span></p>
+          <p>ShapeNet-ViPC<span class="sep">·</span><span id="cloud-caption">24 examples across 8 categories</span><span id="example-caption" hidden>Four examples from Figure 3</span></p>
         </div>
         <div class="switch view-switch" role="group" aria-label="Qualitative comparison mode" hidden>
           <button data-mode="clouds" aria-controls="clouds" aria-pressed="true"><svg aria-hidden="true"><use href="#i-cube"/></svg>Interactive 3D</button>
           <button data-mode="gallery" aria-controls="gallery" aria-pressed="false"><svg aria-hidden="true"><use href="#i-compare"/></svg>Baselines <span>· Figure 3</span></button>
         </div>
       </div>
-      <figure id="clouds" aria-label="Interactive 3D Completion-by-Correction">
+      <figure id="clouds" aria-label="24 interactive 3D examples across all 8 ShapeNet-ViPC categories, 3 per category">
         <div class="cloud-toolbar">
           <div class="sample-list" role="group" aria-label="3D sample category">
-            <button data-sample="02691156_688930b9d0e06ead9a6e43b878d5b335_08" data-frame="scale(1.5540) translate(-4.380%, -0.730%)" aria-pressed="false">Airplane</button>
-            <button data-sample="03001627_3289bcc9bf8f5dab48d8ff57878739ca_08" data-frame="scale(1.0846) translate(0.000%, -1.095%)" aria-pressed="true">Chair</button>
-            <button data-sample="02958343_93a813f96365c108f217b9504689397_22" data-frame="scale(1.2395) translate(5.109%, -10.584%)" aria-pressed="false">Car</button>
-            <button data-sample="04256520_1e70ddc0e4cef3a832a785b4a7e37e67_04" data-frame="scale(1.0109) translate(0.730%, 2.555%)" aria-pressed="false">Sofa</button>
-            <button data-sample="04379243_fd7380eb29fafff3742728b30848ed03_02" data-frame="scale(1.2545) translate(0.000%, 0.730%)" aria-pressed="false">Table</button>
-            <button data-sample="03636649_6770adca6c298f68fc3f90c1b551a0f7_10" data-frame="scale(1.1832) translate(-5.839%, 6.934%)" aria-pressed="false">Lamp</button>
-            <button data-sample="04530566_4b54d54c1e9cd6cbff5cc490d863ff3d_06" data-frame="scale(1.3883) translate(-2.555%, -4.380%)" aria-pressed="false">Watercraft</button>
+            <button data-sample="02691156_c3a03137955f65c5cf67c0b63878e138_11 02691156_b51032670accbd25d11b9a498c2f9ed5_05 02691156_51ebcde47b4c29d81a62197a72f89474_12"
+                    data-labels="Business jet|Delta jet|Classic monoplane" aria-pressed="true">Airplane</button>
+            <button data-sample="02933112_12f1e4964078850cc7113d9e058b9db7_08 02933112_f939cc4fa30511963fe047712e43e185_13 02933112_ca89804bd77f770c4c62bee40dcdc539_18"
+                    data-labels="Sideboard credenza|Open bookshelf|Tall cabinet" aria-pressed="false">Cabinet</button>
+            <button data-sample="02958343_e40b027b68ff767d76ad064d1c5fdd7c_00 02958343_ecf4e8f49102db90a27a0cbcc84ba703_00 02958343_4849c61634fe3023fbeef84a1ff2df7f_08"
+                    data-labels="Sports sedan|Wedge supercar|Sports coupe" aria-pressed="false">Car</button>
+            <button data-sample="03001627_2a2ef361fbe78f1e9f3cdee390cffc8e_18 03001627_48ae43c032e9f89737f67f4322e8d3d0_15 03001627_3289bcc9bf8f5dab48d8ff57878739ca_08"
+                    data-labels="Modernist armchair|Dining armchair|Round barstool" aria-pressed="false">Chair</button>
+            <button data-sample="03636649_7a892d6b3951124cf004563556ddb36_06 03636649_441d06d5a657a5dfe7ae87d20a4fdaa5_15 03636649_6770adca6c298f68fc3f90c1b551a0f7_10"
+                    data-labels="Arched floor lamp|Reading lamp|Architect desk lamp" aria-pressed="false">Lamp</button>
+            <button data-sample="04256520_1e70ddc0e4cef3a832a785b4a7e37e67_04 04256520_b765b2c997c459fa83fb3a64ac774b17_09 04256520_8fc21752c5c874626b4675882670d943_15"
+                    data-labels="Corner sectional sofa|Chaise sofa|Curved lounge sofa" aria-pressed="false">Sofa</button>
+            <button data-sample="04379243_c0df578cee43eb8526f51cb1aef0ea9c_00 04379243_6f85f70a77782307f4ab13f4b49ac318_09 04379243_e6684a7ab98d2809856053d38b62525e_05"
+                    data-labels="Rectangular dining table|Console table|Geometric frame table" aria-pressed="false">Table</button>
+            <button data-sample="04530566_94aeb294adb9be58b05dfc874f00d5f3_19 04530566_70f91186bb61208c56988d12ecb12e06_05 04530566_4b54d54c1e9cd6cbff5cc490d863ff3d_06"
+                    data-labels="Dual-sail yacht|Sloop sailboat|Harbor tugboat" aria-pressed="false">Watercraft</button>
           </div>
-          <div class="rotation">
-            <span id="drag-hint"><svg aria-hidden="true"><use href="#i-orbit"/></svg>Drag to rotate</span>
-            <button id="play" aria-label="Play rotation"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Play</span></button>
-            <button id="reset-view"><svg aria-hidden="true"><use href="#i-reset"/></svg>Reset view</button>
+          <div class="cloud-tools">
+            <div class="rotation">
+              <span id="drag-hint"><svg aria-hidden="true"><use href="#i-orbit"/></svg>Drag to rotate</span>
+              <button id="play" aria-label="Pause rotation"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause</span></button>
+              <button id="reset-view" aria-label="Reset all views"><svg aria-hidden="true"><use href="#i-reset"/></svg>Reset view</button>
+            </div>
+            <div class="cloud-head">
+              <span>Input RGB</span>
+              <span>Partial scan</span>
+              <span>TRELLIS prior</span>
+              <div class="output-head">PGNet
+                <div class="switch stages-switch" role="group" aria-label="PGNet output stage for all rows">
+                  <button data-stage="fine" aria-pressed="true" title="Fine output · 2,048 points">Fine<span class="sr"> (2,048 points)</span></button>
+                  <button data-stage="coarse" aria-pressed="false" title="Coarse seeds · 512 points">Coarse<span class="sr"> (512 points)</span></button>
+                </div>
+              </div>
+              <span>Ground truth</span>
+            </div>
           </div>
         </div>
-        <div class="cloud-grid" role="group" aria-label="Input image and four synchronized point clouds">
-          <div class="cloud-cell">
-            <div class="cloud-square">
-              <img id="sample-rgb" src="media/clouds/03001627_3289bcc9bf8f5dab48d8ff57878739ca_08.png" alt="Single RGB view of a high stool" width="137" height="137">
+        <div class="cloud-rows">
+          <div class="cloud-grid" role="group" aria-label="Business jet">
+            <div class="cloud-cell">
+              <div class="cloud-square">
+                <img class="sample-rgb" src="media/clouds/02691156_c3a03137955f65c5cf67c0b63878e138_11.png" alt="Single RGB view of a business jet" width="75" height="24" loading="lazy">
+              </div>
+              <span>Input RGB</span>
             </div>
-            <span>Input RGB</span>
-          </div>
-          <div class="cloud-cell">
-            <div class="cloud-square">
-              <img src="media/clouds/preview.webp" class="preview" alt="Partial scan of a high stool with gaps in the legs and footrest" width="976" height="244">
-              <canvas width="320" height="320" role="img" aria-label="Partial scan of a high stool with gaps in the legs and footrest"></canvas>
+            <div class="cloud-cell">
+              <div class="cloud-square">
+                <img src="media/clouds/preview.webp?v=4" class="preview" alt="Partial scan of the business jet" width="1280" height="320" loading="lazy">
+                <canvas width="320" height="320" role="img" aria-label="Partial scan of the business jet"></canvas>
+              </div>
+              <span>Partial scan</span>
             </div>
-            <span>Partial Scan</span>
-          </div>
-          <div class="cloud-cell">
-            <div class="cloud-square">
-              <img src="media/clouds/preview.webp" class="preview" alt="TRELLIS prior of the stool tilted sideways" width="976" height="244">
-              <canvas width="320" height="320" role="img" aria-label="TRELLIS prior of the stool tilted sideways"></canvas>
+            <div class="cloud-cell">
+              <div class="cloud-square">
+                <img src="media/clouds/preview.webp?v=4" class="preview" alt="Unaligned TRELLIS prior generated from the jet image" width="1280" height="320" loading="lazy">
+                <canvas width="320" height="320" role="img" aria-label="Unaligned TRELLIS prior generated from the jet image"></canvas>
+              </div>
+              <span>TRELLIS prior</span>
             </div>
-            <span>TRELLIS Prior</span>
-          </div>
-          <div class="cloud-cell">
-            <div class="cloud-square">
-              <img src="media/clouds/preview.webp" class="preview" alt="Fine PGNet reconstruction of the stool with a continuous footrest" width="976" height="244">
-              <canvas width="320" height="320" role="img" aria-label="Fine PGNet reconstruction of the stool with a continuous footrest"></canvas>
+            <div class="cloud-cell">
+              <div class="cloud-square">
+                <img src="media/clouds/preview.webp?v=4" class="preview" alt="Fine PGNet reconstruction of the business jet" width="1280" height="320" loading="lazy">
+                <canvas width="320" height="320" role="img" aria-label="Fine PGNet reconstruction of the business jet"></canvas>
+              </div>
+              <span>PGNet</span>
             </div>
-            <span>PGNet Output</span>
-          </div>
-          <div class="cloud-cell">
-            <div class="cloud-square">
-              <img src="media/clouds/preview.webp" class="preview" alt="Ground truth point cloud of the high stool" width="976" height="244">
-              <canvas width="320" height="320" role="img" aria-label="Ground truth point cloud of the high stool"></canvas>
+            <div class="cloud-cell">
+              <div class="cloud-square">
+                <img src="media/clouds/preview.webp?v=4" class="preview" alt="Ground truth point cloud of the business jet" width="1280" height="320" loading="lazy">
+                <canvas width="320" height="320" role="img" aria-label="Ground truth point cloud of the business jet"></canvas>
+              </div>
+              <span>Ground truth</span>
             </div>
-            <span>Ground Truth</span>
           </div>
         </div>
         <figcaption class="fig-tools">
-          <p>The TRELLIS prior has its own pose and scale. We center and resize it for display only.</p>
-          <div class="switch stages-switch" role="group" aria-label="PGNet output stage">
-            <button data-stage="coarse" aria-pressed="false">Coarse <span>· 512 pts</span></button>
-            <button data-stage="fine" aria-pressed="true">Fine <span>· 2,048 pts</span></button>
-          </div>
+          <p>The TRELLIS prior keeps its original pose. We center and scale it for display.</p>
+          <span id="stage-caption">Fine output · 2,048 points</span>
         </figcaption>
         <span id="cloud-status" class="sr" role="status"></span>
         <div id="cloud-error" role="alert" hidden><span></span> <button id="retry">Try again</button></div>

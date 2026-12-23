@@ -26,7 +26,7 @@
     <source media="(max-width: 700px)" srcset=".github/readme/teaser-small.gif">
     <img width="100%" src=".github/readme/teaser.gif" alt="RGB view of a stool alongside synchronized rotating point clouds. The scan misses parts of the legs and footrest. PGNet uses the unaligned TRELLIS prior to complete them in the scan’s coordinate frame.">
   </picture></a><br>
-  <sub><a href="https://robwonn.github.io/PGNet/#qualitative">Explore all 7 examples in 3D →</a></sub>
+  <sub><a href="https://robwonn.github.io/PGNet/#qualitative">Explore 24 interactive 3D examples across all 8 ShapeNet-ViPC categories · 3 per category →</a></sub>
 </p>
 
 ## Results
