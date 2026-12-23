@@ -72,7 +72,7 @@ nav a[aria-current], nav a:hover, footer a:hover { color: var(--accent); }
 nav a[aria-current]::after { content: ""; position: absolute; bottom: -1px; height: 2px; width: 100%; background: currentColor; }
 .menu { display: none; }
 
-/* Fine predictions from the first Airplane and Chair examples. */
+/* Fine predictions from the second Airplane and Car examples. */
 .hero {
   position: relative;
   isolation: isolate;
@@ -83,7 +83,7 @@ nav a[aria-current]::after { content: ""; position: absolute; bottom: -1px; heig
 }
 .art { position: absolute; top: 45%; transform: translateY(-50%); z-index: -1; pointer-events: none; }
 .art-airplane { width: 21%; left: 1.7%; }
-.art-chair { width: 22%; right: 1.2%; }
+.art-car { width: 21%; right: 1.7%; }
 h1 { font-size: clamp(62px, 5.6vw, 82px); font-weight: 800; letter-spacing: -.069em; line-height: 1; }
 .mobile-break { display: none; }
 h1 span { color: var(--accent); }
@@ -413,7 +413,7 @@ dialog::backdrop { background: rgb(15 32 42 / 46%); }
 @media (max-width: 1180px) {
   .art { top: 42%; width: 19%; }
   .art-airplane { left: .5%; }
-  .art-chair { right: .5%; }
+  .art-car { right: .5%; }
 }
 @media (max-width: 1130px) {
   .bar-value { font-size: 12px; }
@@ -424,7 +424,7 @@ dialog::backdrop { background: rgb(15 32 42 / 46%); }
   :root { --padding: 28px; --bar: 56px; }
   .hero { padding-block: 30px 34px; }
   .art { top: 33%; width: 16%; }
-  .art-chair { right: 1.8%; }
+  .art-car { right: 1.8%; }
   .title { font-size: 22px; }
   .authors { font-size: 15px; gap: 14px; }
   .affiliation { font-size: 13px; }
@@ -480,7 +480,7 @@ dialog::backdrop { background: rgb(15 32 42 / 46%); }
   h1 { font-size: clamp(44px, 12.5vw, 58px); }
   .art { top: 44px; width: 17%; }
   .art-airplane { left: 6%; }
-  .art-chair { right: 6%; }
+  .art-car { right: 6%; }
   .title { font-size: clamp(16.5px, 4.46vw, 21px); line-height: 1.18; margin-top: 10px; letter-spacing: -.035em; }
   .title .mobile-break { display: inline; }
   .title span { white-space: nowrap; }
