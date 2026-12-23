@@ -6,7 +6,7 @@
 
 - Title — Rethinking Multimodal Point Cloud Completion: A Completion-by-Correction Perspective
 - Authors — Wang Luo, Di Wu, Hengyuan Na, Yinlin Zhu, Miao Hu, Guocong Quan. Di Wu is the corresponding author.
-- Affiliations — Sun Yat-sen University, Guangzhou, China and Guangzhou Yunshan Research Institute of Artificial Intelligence Security, Guangzhou, China.
+- Affiliation — Sun Yat-sen University, Guangzhou, China.
 - Venue — AAAI 2026, Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 40, No. 9, pp. 7680–7688.
 - Published — 2026-03-14. First submitted to arXiv on 2025-11-15.
 - [Official paper · DOI 10.1609/aaai.v40i9.37710](https://doi.org/10.1609/aaai.v40i9.37710)

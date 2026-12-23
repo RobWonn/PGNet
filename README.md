@@ -228,7 +228,7 @@ output/
 ## Citation
 
 Wang Luo, Di Wu (corresponding author), Hengyuan Na, Yinlin Zhu, Miao Hu, and Guocong Quan<br>
-Sun Yat-sen University · Guangzhou Yunshan Research Institute of Artificial Intelligence Security
+Sun Yat-sen University
 
 ```bibtex
 @inproceedings{luo2026rethinking,
